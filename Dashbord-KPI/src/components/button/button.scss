@@ -1,0 +1,54 @@
+.btn {
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 500;
+  font-family: "Lufga";
+
+  &-icon {
+    width: 25px;
+    height: 24px;
+  }
+
+  &-primary {
+    background-color: rgba(79, 197, 194, 1);
+    color: rgba(255, 255, 255, 1);
+  }
+
+  &-secondary {
+    background-color: rgba(243, 243, 243, 1);
+    color: rgba(162, 159, 159, 1);
+  }
+
+  &-outline {
+    background-color: rgba(255, 255, 255, 1);
+    color: rgba(79, 197, 194, 1);
+    box-shadow: 0 4.47 11.8 2 rgba(79, 197, 194, 0.5);
+    border: 1px solid rgba(79, 197, 194, 0.5);
+  }
+
+  &--small {
+    width: 95px;
+    height: 40px;
+  }
+
+  &--meduim {
+    width: 120px;
+    height: 56px;
+  }
+
+  &--large {
+    width: 199px;
+    height: 70px;
+  }
+
+  &--disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
