@@ -6,8 +6,7 @@
       'btn--' + size,
       disabledstate ? 'btn--disabled' : '',
     ]"
-    @click="emit('close')"
-  >
+  @click="emit('click')">
     <span>{{ label }}</span>
     <img :src="icon" class="btn-icon" v-if="withIcon" />
   </div>
@@ -41,5 +40,5 @@ defineProps({
     default: false,
   },
 });
-const emit = defineEmits["click"];
+const emit=defineEmits(['click'])
 </script>
