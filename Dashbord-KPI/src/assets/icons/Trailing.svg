@@ -1,0 +1,16 @@
+<svg width="32" height="40" viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_2028)">
+<rect width="32" height="40" rx="16" fill="#FEF7FF"/>
+<g clip-path="url(#clip1_1_2028)">
+<path d="M16 22.8333L11 17.8333L12.1667 16.6667L16 20.5L19.8333 16.6667L21 17.8333L16 22.8333Z" fill="#49454F"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1_2028">
+<rect width="32" height="40" fill="white"/>
+</clipPath>
+<clipPath id="clip1_1_2028">
+<rect y="4" width="32" height="32" rx="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
