@@ -1,5 +1,5 @@
 <template>
-  <div class="ui__card" :style="{ height: height, width: width }">
+  <div class="ui__card" :style="{height:height,width:width }">
     <cardHeader :title="title"></cardHeader>
     <cardContent>
       <slot name="content"></slot>
