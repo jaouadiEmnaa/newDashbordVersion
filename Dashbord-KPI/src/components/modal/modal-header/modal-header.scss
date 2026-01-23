@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 15%;
+  border-bottom: 1px solid rgba(204, 204, 204, 1);
+  .modal-title {
+    font-weight: 500;
+    font-size: 20px;
+    font-family: "Inter";
+    color: rgba(0, 0, 0, 1);
+  }
+  .close-icon {
+    width: 20px;
+    height: 20px;
+  }
+}

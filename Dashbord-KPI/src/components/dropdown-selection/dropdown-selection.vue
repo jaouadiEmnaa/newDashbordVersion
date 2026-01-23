@@ -5,7 +5,14 @@
       <img src="../../assets/icons/FullDown.svg" @click="emit('toggle')" />
     </div>
     <div class="dropdown-menu" v-if="visible">
-      <div class="item" v-for="item in menuList" :key="index" @click="emit('select', item)">{{ item }}</div>
+      <div
+        class="item"
+        v-for="item in menuList"
+        :key="index"
+        @click="emit('select', item)"
+      >
+        {{ item }}
+      </div>
     </div>
   </div>
 </template>
@@ -38,16 +45,11 @@ defineProps({
     type: Array,
     default: () => [],
   },
-  visible:{
-    type:Boolean,
-    default:false
-  }
-}); 
+  visible: {
+    type: Boolean,
+    default: false,
+  },
+});
 
-const emit = defineEmits(['select','toggle']);
-
-
-
-
-
+const emit = defineEmits(["select", "toggle"]);
 </script>
