@@ -1,6 +1,6 @@
 <template>
   <div class="ui__card" :style="{height:height,width:width }">
-    <cardHeader :title="title"></cardHeader>
+    <cardHeader :title="title" :value="value" :name="name"></cardHeader>
     <cardContent>
       <slot name="content"></slot>
     </cardContent>
@@ -24,6 +24,15 @@ defineProps({
     default: "",
   },
   title: {
+    type: String,
+    default: "",
+  },
+    name: {
+    type: String,
+    default: "",
+  },
+
+    value: {
     type: String,
     default: "",
   },

@@ -1,0 +1,25 @@
+@font-face {
+    font-family: "Lufga";
+    src: url("/src/assets/fonts/lufga_fonts/Lufga-Regular.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: "Lufga Medium";
+    src: url("/src/assets/fonts/lufga_fonts/Lufga-Medium.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: "Lufga Light";
+    src: url("/src/assets/fonts/lufga_fonts/Lufga-Light.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+  }
+  * {
+    margin: 0;
+    font-family: "Lufga";
+    user-select: none;
+  }
