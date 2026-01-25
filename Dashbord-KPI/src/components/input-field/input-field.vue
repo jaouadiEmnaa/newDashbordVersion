@@ -1,16 +1,16 @@
 <template>
     <div class="field">
-        <Label :label="label" :required="required"></Label>
+        <div class="label" :class="['label--'+size]">
+    <p :class="{ 'label-required': required }">{{ label }}</p>
+  </div>
         <div class="input" :style="{height:inputHeight,width:inputWidth}">
-        <input :type="type" :placeholder="placeholder"></input>
+        <input :type="type" :placeholder="placeholder" :style="{width:inputWidth}"></input>
         </div>
     </div>
 </template>
 
 <script setup>
-    import Label from '../label/label.vue';
     import './input-field.scss';
-
     defineProps({
         type:{
             type:String,
@@ -35,6 +35,11 @@
         inputHeight:{
             type:String,
             default:''
+        },
+
+        size:{
+          type:String,
+          default:"meduim"
         }
     })
 </script>

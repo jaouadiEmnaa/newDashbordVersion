@@ -5,9 +5,33 @@
   align-items: center;
   flex-direction: row;
   padding: 15px;
-}
 
-input {
+
+}
+.label {
+  color: rgba(0, 0, 0, 1);
+  font-weight: 500;
+  font-family: "Lufga";
+  text-transform: capitalize;
+
+  &-required::after {
+    content: "*";
+    color: red;
+  }
+
+  &--small{
+   font-size: 15px;
+  } 
+
+  &--meduim{
+    font-size: 20px;
+  } 
+
+  &--large{
+  font-size: 25px;
+  }
+}
+input{
   border: none;
   outline: none;
   background-color: rgba(243, 243, 243, 1);

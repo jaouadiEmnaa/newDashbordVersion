@@ -1,7 +1,7 @@
 <template>
   <div class="header">
-    <p class="title">{{ title }}</p>
-    <div style="display: flex;flex-direction: row">
+    <p class="header__title">{{ title }}</p>
+    <div class="header__info">
       <p class="name">{{ name }}:</p>
       <p class="value">{{ value }}</p>
     </div>
@@ -12,15 +12,15 @@
 import "./card-header.scss";
 defineProps({
   title: {
-    text: String,
+    type: String,
     default: "",
   },
   name: {
-    text: String,
+    type: String,
     default: "",
   },
   value: {
-    text: String,
+    type: String,
     default: "",
   },
 });
