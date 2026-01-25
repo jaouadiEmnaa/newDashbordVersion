@@ -1,6 +1,6 @@
 <template>
   <div class="text-icon" :style="{ width: width }">
-    <img :src="icon" :style="{ width: iconWidth, height: iconHeight }" />
+    <img :src="icon" :style="{ width: iconWidth,height: iconHeight }" />
     <div>
       <div class="title">{{ name }}</div>
       <div class="value" :style="{ color: color }">{{ value }}</div>
