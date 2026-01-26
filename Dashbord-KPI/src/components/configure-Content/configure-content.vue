@@ -2,7 +2,7 @@
   <div class="configure-content" v-for="(item,index) in data">
     <div v-for="(value,key) in item">
       <span class="name">{{ key }}:</span>
-      <span class="value" :class="{highlight:key.toUpperCase()=='CYCLETIME'?'red':''}">{{ value }}</span>
+      <span class="value" :class="{highlight:key.toUpperCase()=='CYCLETIME'}">{{ value }}</span>
     </div>
     
     <Button

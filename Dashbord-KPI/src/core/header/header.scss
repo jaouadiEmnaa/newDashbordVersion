@@ -1,0 +1,29 @@
+.menu {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  padding: 20px;
+  background: #eaeaea;
+  width: 40%;
+  height:30px;
+  cursor: pointer;
+  border-radius: 10px;
+
+  
+}
+
+.menu a {
+  color: #9d9d9d;
+  cursor: pointer;
+  padding: 10px;
+
+
+}
+
+.menu a.active {
+  color: #4FC5C2;
+  background-color: #F5F5F5;
+  border-radius: 10px;
+  
+}
