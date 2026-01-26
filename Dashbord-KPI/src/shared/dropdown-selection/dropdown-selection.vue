@@ -1,6 +1,6 @@
 <template>
   <div class="ui__dropdown-selection" :style="{ width: width }">
-    <div class="dropdown-selected">
+    <div class="dropdown-selected" >
       <div class="default-text">{{ defaultText }}</div>
       <img src="../../assets/icons/FullDown.svg" @click="emit('toggle')" />
     </div>

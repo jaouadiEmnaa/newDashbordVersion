@@ -3,12 +3,12 @@
     class="btn"
     :class="[
       'btn-' + variant,
-      'btn--' + size,
+      'btn--' + buttonSize,
       disabledstate ? 'btn--disabled' : '',
     ]"
   @click="emit('click')">
     <span>{{ label }}</span>
-    <img :src="icon" class="btn-icon" v-if="withIcon" />
+    <img :src="icon" :class="['btn-icon--']+iconSize" v-if="withIcon" />
   </div>
 </template>
 <script setup>
@@ -31,9 +31,14 @@ defineProps({
     type: String,
     default: "primary",
   },
-  size: {
+  buttonSize: {
     type: String,
     default: "small" | "large" | "meduim",
+  },
+
+  iconSize:{
+     type: String,
+    default: "small" | "large" | "meduim"|"",
   },
   withIcon: {
     type: Boolean,

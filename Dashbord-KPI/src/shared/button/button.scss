@@ -6,13 +6,22 @@
   justify-content: space-around;
   align-items: center;
   cursor: pointer;
-  font-size: 22px;
   font-weight: 500;
   font-family: "Lufga";
+  text-transform: capitalize;
 
-  &-icon {
+  &-icon--large {
     width: 25px;
-    height: 24px;
+    height: 25px;
+  } 
+
+  &-icon--meduim {
+    width: 23px;
+    height: 23px;
+  }
+   &-icon--small {
+    width: 20px;
+    height: 20px;
   }
 
   &-primary {
@@ -35,16 +44,20 @@
   &--small {
     width: 95px;
     height: 40px;
+    font-size: 20;
+
   }
 
   &--meduim {
     width: 120px;
     height: 56px;
+    font-size: 22px;
   }
 
   &--large {
     width: 199px;
     height: 70px;
+    font-size: 29px;
   }
 
   &--disabled {
