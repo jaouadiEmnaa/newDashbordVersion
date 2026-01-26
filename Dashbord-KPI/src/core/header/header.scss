@@ -13,15 +13,15 @@
   
 }
 
-.menu a {
+.menu .item {
   color: #9d9d9d;
   cursor: pointer;
   padding: 10px;
-
+  text-decoration: none;
 
 }
 
-.menu a.active {
+.menu .item.active {
   color: #4FC5C2;
   background-color: #F5F5F5;
   border-radius: 10px;
