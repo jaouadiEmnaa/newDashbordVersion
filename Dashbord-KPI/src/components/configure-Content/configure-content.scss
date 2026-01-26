@@ -1,0 +1,28 @@
+.configure-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #d5d5d5;
+  padding: 5px;
+
+  .name{
+    font-size: 17px;
+    font-weight: 300;
+    font-family: "Lufga";
+    text-transform:capitalize;
+    color:#000000;
+  }
+
+  .value{
+    color:#A29F9F
+  }
+
+  .highlight{
+    color:#179BAE;
+    background-color: #179BAE36;
+    padding: 4px;
+    border-radius: 5px;
+  }
+
+  
+}
