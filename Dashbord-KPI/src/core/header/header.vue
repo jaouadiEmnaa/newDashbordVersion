@@ -1,13 +1,15 @@
 <template>
   <div class="menu">
-    <a
+    <router-link
+     class="item"
       v-for="item in items"
-      :key="item"
-      :class="{ active: activeItem === item }"
-      @click="activeItem = item"
+      :key="item.label"
+      :class="{ active: activeItem === item.label }"
+      @click="activeItem = item.label"
+     :to="item.to"
     >
-      {{ item }}
-    </a>
+      {{ item.label }}
+    </router-link>
   </div>
 </template>
 
@@ -18,5 +20,9 @@ import { ref } from "vue";
 
 const activeItem = ref("Dashboard");
 
-const items = ["Dashboard", "Configure", "Settings"];
+const items = [
+  { label: "Dashboard", to: "/" },
+  { label: "Configure", to: "/configure" },
+  { label: "Settings", to: "/settings" }
+];
 </script>
