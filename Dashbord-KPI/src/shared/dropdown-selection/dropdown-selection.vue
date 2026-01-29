@@ -1,10 +1,10 @@
 <template>
   <div class="ui__dropdown-selection" :style="{ width: width }">
-    <div class="dropdown-selected" >
-      <div class="default-text">{{ defaultText }}</div>
+    <div class="dropdown-selected">
+      <div class="default-text" >{{ defaultText }}</div>
       <img src="../../assets/icons/FullDown.svg" @click="emit('toggle')" />
     </div>
-    <div class="dropdown-menu" v-if="visible">
+    <div class="dropdown-menu" v-if="visible" >
       <div
         class="item"
         v-for="item in menuList"

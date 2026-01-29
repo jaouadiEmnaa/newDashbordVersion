@@ -1,5 +1,5 @@
 <template>
-    <h1>configure</h1>
+     <div></div>
   </template>
 <script setup>
 

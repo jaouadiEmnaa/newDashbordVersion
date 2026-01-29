@@ -1,5 +1,5 @@
 <template>
-  <div class="footer">
+  <div class="card__footer">
     <slot />
   </div>
 </template>

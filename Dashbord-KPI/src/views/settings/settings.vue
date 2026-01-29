@@ -1,6 +1,4 @@
 <template>
-    <h1>settings</h1>
-  </template>
-<script setup>
-
-</script>
+  <h1></h1>
+</template>
+<script setup></script>

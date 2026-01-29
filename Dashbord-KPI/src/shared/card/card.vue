@@ -14,6 +14,7 @@
 import cardContent from "./card-content/card-content.vue";
 import cardFooter from "./card-footer/card-footer.vue";
 import cardHeader from "./card-header/card-header.vue";
+import './card.scss';
 defineProps({
   width: {
     type: String,

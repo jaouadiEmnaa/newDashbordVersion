@@ -1,4 +1,8 @@
 <template>
+  <div class="header">
+  
+  <div style="width:80%;display: flex;align-items: center;flex-direction: row;gap:50px">
+  <p class="title">Unobtainium</p>
   <div class="menu">
     <router-link
      class="item"
@@ -11,18 +15,51 @@
       {{ item.label }}
     </router-link>
   </div>
+</div>
+  <div style="display: flex;flex-direction: row;align-items:center;justify-content: flex-end;">
+  <p class="time" >
+        {{ currentTime }}
+  </p> 
+  <img class="icon" src="../../assets/icons/light-mode.png">
+  </div>
+  </div>
+
 </template>
 
 <script setup>
 import "./header.scss";
+import {  ref, onMounted } from 'vue'
 
-import { ref } from "vue";
 
 const activeItem = ref("Dashboard");
+const currentTime=ref('');
+
 
 const items = [
   { label: "Dashboard", to: "/" },
   { label: "Configure", to: "/configure" },
   { label: "Settings", to: "/settings" }
 ];
+
+function updateTime() {
+ 
+      const now = new Date();
+
+      const day = String(now.getDate()).padStart(2, "0");
+      const month = String(now.getMonth() + 1).padStart(2, "0"); // 
+      const year = now.getFullYear();
+
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+
+      currentTime.value = `${day}/${month}/${year} - ${hours}:${minutes}:${seconds}`;
+    } ;
+let intervalId;
+ onMounted(() => {
+  updateTime();
+  intervalId = setInterval(updateTime, 1000);
+});
+
+
 </script>
