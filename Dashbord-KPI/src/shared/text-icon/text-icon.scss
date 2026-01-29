@@ -1,10 +1,11 @@
 .text-icon {
   display: flex;
-  justify-content: space-around;
+  //justify-content: space-between;
   flex-direction: row;
   font-family: "Lufga";
+  gap:15px;
   font-weight:500;
-  font-size:15px;
+  font-size:22px;
   .title{
     
     color:#878787

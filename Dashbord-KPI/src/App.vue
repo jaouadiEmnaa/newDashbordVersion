@@ -6,9 +6,21 @@ import Header from './core/header/header.vue';
 
 <template>
   <main></main>
-  
+  <div style="height:30%">
   <Header></Header>
-   <router-view />
+   <!--router-view /-->
+
+   </div>
+   <div>
+  <router-view />
+ 
+   </div>
 </template>
 
-<style scoped></style>
+<style >
+body{
+  background-color: rgb(241, 241, 241);
+  padding: 7px;
+}
+
+</style>
