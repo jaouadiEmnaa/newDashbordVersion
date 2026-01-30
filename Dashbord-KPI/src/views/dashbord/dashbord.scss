@@ -6,13 +6,15 @@
   height: 5vh;
 }
 .container_content {
+  
   .row {
-    height: 45vh;
+    height: 350px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-direction: row;
     padding: 10px;
+  
   }
 
   .content__card__header {
@@ -31,4 +33,9 @@
     justify-content: space-around;
     align-items: center;
   }
+}
+
+.list__scroll{
+   scrollbar-width: none;
+  -ms-overflow-style: none;
 }

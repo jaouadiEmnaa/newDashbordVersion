@@ -4,7 +4,7 @@
     </div>
      
 
-    <div class="container_content">
+    <div class="container_content" >
      <div class="row">
       <Card width='35%' height="300px" title="OEE">
         <template #content>
@@ -42,9 +42,8 @@
       </Card> 
         <Card width='28%' height="300px" title="Top Defected Feeder">
         <template #content>
-          <div style="width:100%">
-          <div class="content__card__header">
-          </div>
+          <div width="100%" style="overflow: auto;height:250px" class="list__scroll">
+          <List :columnsName="columnsName"   :dataList="dataListFeeder" width="100%" :columnsWidth="['25%', '75%', '']"></List>
           </div>
         </template>
       </Card>
@@ -75,10 +74,13 @@
 
        <Card width='28%' height="300px" title="Top Rejects by Cost and Quantity">
         <template #content>
-          <div style="display: flex;flex-direction: row;justify-content: space-between;align-items: center;" >
-         
-          
+        
+           
+             <div width="100%" style="overflow: auto;height:250px" class="list__scroll">
+          <List :columnsName="columnsName"   :dataList="dataListFeeder" width="100%" :columnsWidth="['25%', '75%', '']"></List>
           </div>
+          
+        
         </template>
       </Card>
 
@@ -97,7 +99,9 @@ import passIcon from '../../assets/icons/Pass.svg';
 import failIcon from '../../assets/icons/Fail.svg';
 import Pie from '@/components/Pie/Pie.vue';
 import Line from '@/components/line/line.vue';
+import list from '@/shared/list/list.vue';
 import './dashbord.scss';
+import List from '@/shared/list/list.vue';
 //import Doughnt from '@/components/doughnut/doughnt.vue';
 
 const machineName=ref('AOI');
@@ -106,12 +110,79 @@ const machineList=['Npm','verificationStation'];
 const visibility=ref(false);
 const datListOee=ref([20,40]);
 const shiftName=ref("Morning");
-const labels = ref(["2026-01-29T08:00:00","2026-01-29T09:00:00","2026-01-29T12:00:00"]);
+const labels = ref(["2026-01-30T08:00:00","2026-01-30T09:00:00","2026-01-30T12:00:00"]);
 const plannedList=ref([[60, 40, 70],[60, 50, 90]])
 
 
-const labelsOee=ref(["2026-01-29T08:00:00", "2026-01-29T09:00:00", "2026-01-29T12:00:00","2026-01-29T13:00:00"]);
-const oeePerHourdata=ref([60, 40, 70,22])
+const labelsOee=ref(["2026-01-30T08:00:00", "2026-01-30T09:00:00", "2026-01-30T12:00:00","2026-01-30T13:00:00"]);
+const oeePerHourdata=ref([60, 40, 70,22]);
+
+const columnsName= ["PartName", "Quantity", "Cost"];
+
+const dataListFeeder=ref([
+            {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },
+               {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },
+               {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },   {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },   {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },
+               {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },   {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },   {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },{
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },
+            {
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },{
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },{
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },{
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            },{
+              PartName: "component1",
+              Quantity: "238",
+              Cost: "$50"
+            }
+            
+          ])
 
 function selectItem(item){
 

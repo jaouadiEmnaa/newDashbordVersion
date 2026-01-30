@@ -1,0 +1,31 @@
+.column {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  color:#797979;
+}
+
+
+
+.table-wrapper {
+  height: 230px;
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  .row_list {
+    display: flex;
+    flex-direction: row;
+    overflow-y: auto;
+  }
+}
+
+.table-wrapper::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+tbody {
+  height: 100px;
+}
