@@ -1,6 +1,9 @@
 <template>
     <div class="container__header">
-       <DropdownSelection style="position: absolute;" :visible="visibility" :default-text="machineName" :menuList="machineList" width="250px" @toggle="visibility=!visibility" @select="selectItem"></DropdownSelection>
+       <DropdownSelection style="position: absolute;" :visible="visibility" :default-text="machineName" :menuList="machineList" width="250px" @toggle="visibility=!visibility" @select="selectItem"  :style="{
+    border: '1px solid #d4d4d5',
+    boxShadow: '0 1px 3px 0 #d4d4d5, 0 0 0 1px #d4d4d5'
+  }" ></DropdownSelection>
     </div>
      
 
@@ -106,15 +109,15 @@ import List from '@/shared/list/list.vue';
 
 const machineName=ref('AOI');
 
-const machineList=['Npm','verificationStation'];
+const machineList=['Npm','verificationStation','Aoi','line_SMT'];
 const visibility=ref(false);
 const datListOee=ref([20,40]);
 const shiftName=ref("Morning");
-const labels = ref(["2026-01-30T08:00:00","2026-01-30T09:00:00","2026-01-30T12:00:00"]);
+const labels = ref(["2026-02-01T08:00:00","2026-02-01T09:00:00","2026-02-01T12:00:00"]);
 const plannedList=ref([[60, 40, 70],[60, 50, 90]])
 
 
-const labelsOee=ref(["2026-01-30T08:00:00", "2026-01-30T09:00:00", "2026-01-30T12:00:00","2026-01-30T13:00:00"]);
+const labelsOee=ref(["2026-02-01T08:00:00", "2026-02-01T09:00:00", "2026-02-01T12:00:00","2026-02-01T13:00:00"]);
 const oeePerHourdata=ref([60, 40, 70,22]);
 
 const columnsName= ["PartName", "Quantity", "Cost"];

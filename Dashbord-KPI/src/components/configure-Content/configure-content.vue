@@ -1,4 +1,5 @@
 <template>
+  
   <div class="configure-content" v-for="(item,index) in data">
     <div v-for="(value,key) in item">
       <span class="name">{{ key }}:</span>
@@ -24,6 +25,7 @@
       @click="emit('update')"
     ></Button>
   </div>
+ 
 </template>
 
 <script setup>

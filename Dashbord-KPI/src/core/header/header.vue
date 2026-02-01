@@ -20,7 +20,7 @@
   <p class="time" >
         {{ currentTime }}
   </p> 
-  <img class="icon" src="../../assets/icons/light-mode.png">
+  <img class="icon" src="../../assets/icons/light-mode.png" @click="emit('theme')">
   </div>
   </div>
 
@@ -33,6 +33,7 @@ import {  ref, onMounted } from 'vue'
 
 const activeItem = ref("Dashboard");
 const currentTime=ref('');
+const emit=defineEmits('theme')
 
 
 const items = [

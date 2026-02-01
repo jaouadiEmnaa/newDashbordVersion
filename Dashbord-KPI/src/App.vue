@@ -1,26 +1,87 @@
 <script setup>
-import Header from './core/header/header.vue';
+import Header from "./core/header/header.vue";
+import { ref, watch, onMounted } from "vue";
 
+const darkMode = ref(false);
 
+// Lire le mode dans sessionStorage au démarrage
+onMounted(() => {
+  const savedMode = sessionStorage.getItem("theme");
+  if (savedMode) {
+    darkMode.value = savedMode === "dark";
+    setTheme(darkMode.value);
+  }
+});
+
+// Fonction pour appliquer le thème
+function setTheme(isDark) {
+  document.documentElement.setAttribute(
+    "data-theme",
+    isDark ? "dark" : "light",
+  );
+}
+
+// Quand l'utilisateur change le mode
+function toggleTheme() {
+  darkMode.value = !darkMode.value;
+  setTheme(darkMode.value);
+  sessionStorage.setItem("theme", darkMode.value ? "dark" : "light");
+}
+
+// Optionnel : watcher si tu veux réagir automatiquement
+watch(darkMode, (newVal) => {
+  setTheme(newVal);
+});
 </script>
 
 <template>
   <main></main>
-  <div style="height:30%">
-  <Header></Header>
-   <!--router-view /-->
-
-   </div>
-   <div>
-  <router-view />
- 
-   </div>
+  <div style="height: 30%">
+    <Header @theme="toggleTheme"></Header>
+    <!--router-view /-->
+  </div>
+  <div>
+    <router-view />
+  </div>
 </template>
 
-<style >
-body{
+<style>
+/*body{
   background-color: rgb(241, 241, 241);
   padding: 7px;
+}*/
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
+:root {
+  --bg-color: rgb(241, 241, 241);
+  --text-color: #000000;
+  --card-bg: #ffffff;
+  --card-box-shadow: 0 1px 3px 0 #d4d4d5, 0 0 0 1px #d4d4d5;
+  --card-header-color: #4d4d4d;
+  --table-bg: #ffffff;
+  --table-box-shadow: 5px -1px 19px 0px #d4d4d5;
+  --modal-bg: #ffffff;
+  --modal-box-shadow: 5px -1px 19px 0px #d4d4d5;
+  --modal-text-color:#000000;
+}
+
+[data-theme="dark"] {
+  --bg-color: rgb(27, 31, 36);
+  --text-color: #ffffff;
+  --card-bg: rgb(47, 44, 59);
+  --card-box-shadow: rgb(23, 155, 174) -1px -1px 7px 0px;
+  --card-header-color: #ffffff;
+  --table-bg: rgb(47, 44, 59);
+  --table-box-shadow: rgb(23, 155, 174) -1px -1px 7px 0px;
+  --modal-bg: rgb(47, 44, 59);
+  --modal-box-shadow: rgb(23, 155, 174) -1px -1px 7px 0px;
+  --modal-text-color:#ffffff;
+}
 </style>

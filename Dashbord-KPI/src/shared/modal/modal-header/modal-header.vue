@@ -1,5 +1,5 @@
 <template>
-  <div class="header">
+  <div class="modal_header">
     <p class="modal-title">{{ modalTitle }}</p>
     <img
       class="close-icon"
