@@ -40,7 +40,7 @@
              :visible="showproducts"
              @toggle="showproducts=!showproducts"
              :menuList="productList"
-             menuHeight="35px"
+             menuHeight="32px"
              @select="selectedProduct"
              width="90%"
             
@@ -82,6 +82,16 @@
           </div>
         </template>
   </modal>
+
+  <Notification notification="success" description="cycleTime" v-if="notif==true"></Notification> 
+
+     <div v-if="notifSuccess==true" >
+          <Notification   notification="success"  description="The cycle Time has been successfully added" @closeNotif="notifSuccess=false"  ></Notification>
+         </div> 
+
+         <div v-if="notifFailed" >
+          <Notification    notification="failed"  description="Failed to add cycle Time" @closeNotif="notifFailed=false"  ></Notification>
+         </div>
 </template>
 
 <script setup>
@@ -91,6 +101,7 @@ import modal from "@/shared/modal/modal.vue";
 import Label from "@/shared/label/label.vue";
 import Button from "@/shared/button/button.vue";
 import {ref} from 'vue';
+import Notification from "@/shared/Notification/Notification.vue";
 const lineList = ["Line1"];
 const productList = ["Product1","product2","product3"];
 const showLine=ref(false);
@@ -98,6 +109,8 @@ const showproducts=ref(false);
 const selectedLineValue=ref('select Line');
 const selectedproductValue=ref('select Product');
 const emit=defineEmits(['closeModal']);
+const notifSuccess=ref(false);
+const notifFailed=ref(false)
 const disabledstate=ref(true);
 const cycleTimeData={
   "lineName":'',
@@ -129,6 +142,7 @@ function CycleTimeValue(item){
 
 function save(){
   console.log(cycleTimeData)
+  notifSuccess.value=true;
   emit('closeModal');
   
 }

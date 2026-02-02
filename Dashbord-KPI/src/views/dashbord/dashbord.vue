@@ -46,7 +46,7 @@
         <Card width='28%' height="300px" title="Top Defected Feeder">
         <template #content>
           <div width="100%" style="overflow: auto;height:250px" class="list__scroll">
-          <List :columnsName="columnsName"   :dataList="dataListFeeder" width="100%" :columnsWidth="['25%', '75%', '']"></List>
+          <List :columnsName="columnsName"   :dataList="dataListFeeder" :sortableColumns="sortableColumns" width="100%" :columnsWidth="['30%', '40%', '']" @sort="sortList"></List>
           </div>
         </template>
       </Card>
@@ -69,7 +69,7 @@
        <Card width='35%' height="300px" title="OEE">
         <template #content>
           <div style="display: flex;flex-direction: row;justify-content: space-between;align-items: center;" >
-           <Line :labels="labelsOee" :shiftName="shiftName"  :data="oeePerHourdata"></Line>
+           <Line :labels="labelsOee" :shiftName="shiftName"  :data="oeePerHourdata" ></Line>
           
           </div>
         </template>
@@ -80,7 +80,7 @@
         
            
              <div width="100%" style="overflow: auto;height:250px" class="list__scroll">
-          <List :columnsName="columnsName"   :dataList="dataListFeeder" width="100%" :columnsWidth="['25%', '75%', '']"></List>
+          <List :columnsName="rejectColumnsName"   :dataList="TopRejectedRate" width="100%" :columnsWidth="['30%', '50%', '']":sortableColumns="sortablerejectColumns"  @sort="sortListRejectsRate"></List>
           </div>
           
         
@@ -102,9 +102,8 @@ import passIcon from '../../assets/icons/Pass.svg';
 import failIcon from '../../assets/icons/Fail.svg';
 import Pie from '@/components/Pie/Pie.vue';
 import Line from '@/components/line/line.vue';
-import list from '@/shared/list/list.vue';
-import './dashbord.scss';
 import List from '@/shared/list/list.vue';
+import './dashbord.scss';
 //import Doughnt from '@/components/doughnut/doughnt.vue';
 
 const machineName=ref('AOI');
@@ -120,73 +119,73 @@ const plannedList=ref([[60, 40, 70],[60, 50, 90]])
 const labelsOee=ref(["2026-02-01T08:00:00", "2026-02-01T09:00:00", "2026-02-01T12:00:00","2026-02-01T13:00:00"]);
 const oeePerHourdata=ref([60, 40, 70,22]);
 
-const columnsName= ["PartName", "Quantity", "Cost"];
+const columnsName= ["PartName", "FeederPosition", "Quantity"];
+const sortableColumns=["Quantity"];
+const sortablerejectColumns=["Quantity","Cost"];
+const rejectColumnsName=["PartName","Quantity","Cost"]
 
 const dataListFeeder=ref([
             {
               PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },
-               {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },
-               {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },   {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },   {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },
-               {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },   {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },   {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },{
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },
-            {
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },{
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },{
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },{
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            },{
-              PartName: "component1",
-              Quantity: "238",
-              Cost: "$50"
-            }
+              FeederPosition:"Reference x",
+              Quantity: "5",
             
+            }, 
+              {
+              PartName: "component1",
+              FeederPosition:"Reference y",
+              Quantity: "6",
+            
+            },
+              {
+              PartName: "component1",
+              FeederPosition:"Reference z",
+              Quantity: "7",
+            
+            },
+              {
+              PartName: "component1",
+              FeederPosition:"Reference x",
+              Quantity: "50",
+            
+            },
+              {
+              PartName: "component1",
+              FeederPosition:"Reference x",
+              Quantity: "10",
+            
+            },
+              {
+              PartName: "component1",
+              FeederPosition:"Reference x",
+              Quantity: "30",
+            
+            },
+             
           ])
 
+          const TopRejectedRate=ref([
+            {
+              PartName: "component1",
+              Quantity:"10",
+              Cost: "7$",
+            
+            }, 
+            
+               {
+              PartName: "component2",
+              Quantity:"5",
+              Cost: "50$",
+            
+            }, 
+              {
+              PartName: "component3",
+              Quantity:"20",
+              Cost: "5$",
+            
+            }, 
+             
+          ])
 function selectItem(item){
 
   machineName.value=item;
@@ -194,4 +193,27 @@ function selectItem(item){
 
 }
 
+function sortListRejectsRate(item){ 
+  console.log(item)
+  if(item=='Cost'){
+   TopRejectedRate.value.sort((a, b) => {
+    const costA = parseFloat(a.Cost.replace("$", ""));
+    const costB = parseFloat(b.Cost.replace("$", ""));
+    return costA - costB; // croissant
+  });} 
+
+  else{
+    TopRejectedRate.value.sort((a, b) => {
+    return a.Quantity - b.Quantity; // croissant
+  }); 
+  }
+} 
+
+function sortList(){
+dataListFeeder.value.sort((a, b) => {
+    return a.Quantity - b.Quantity; // croissant
+  }); 
+
+
+}
 </script>
