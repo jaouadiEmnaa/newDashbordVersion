@@ -1,6 +1,6 @@
 .ui__table{
-     background-color: #FFFFFF;
-     box-shadow: 5px -1px 19px 0px #d4d4d5;
+     background-color:var(--table-bg);
+     box-shadow: var(--table-box-shadow);
      border-radius: 10px;
     
 } 

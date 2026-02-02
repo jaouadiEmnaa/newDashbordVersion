@@ -1,0 +1,11 @@
+.cost__information {
+  border-radius: 15px;
+  background-color:var(--card-bg);
+  box-shadow: var(--card-box-shadow);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 8vh;
+  //position: relative;
+}

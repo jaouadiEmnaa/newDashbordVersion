@@ -1,8 +1,7 @@
 <template>
     <div class="field">
-        <div class="label" :class="['label--'+size]">
-    <p :class="{ 'label-required': required }">{{ label }}</p>
-  </div>
+      <Label :label="label" :required="required" :size="size"></Label>
+  
         <div class="input" :style="{height:inputHeight,width:inputWidth}">
         <input :type="type" :placeholder="placeholder" :style="{width:inputWidth}" @keyup="emit('keyup',$event.target.value)"></input>
         </div>
@@ -11,6 +10,7 @@
 
 <script setup>
     import './input-field.scss';
+    import Label from '../label/label.vue';
 
     defineProps({
         type:{

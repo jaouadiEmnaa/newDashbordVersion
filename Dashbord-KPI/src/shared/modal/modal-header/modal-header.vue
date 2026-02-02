@@ -1,5 +1,5 @@
 <template>
-  <div class="header">
+  <div class="modal_header" :style="{borderBottom:borderBottom}">
     <p class="modal-title">{{ modalTitle }}</p>
     <img
       class="close-icon"
@@ -16,5 +16,10 @@ defineProps({
     type: String,
     default: "",
   },
+
+  borderBottom:{
+    type:String,
+    default:'1px solid rgba(204, 204, 204, 1)'
+  }
 });
 </script>

@@ -11,7 +11,7 @@
 
 
   .header__title{
-    color:#4D4D4D;
+    color:var(--card-header-color);
     font-weight:500;
     font-size: 17px;
     text-transform: capitalize;

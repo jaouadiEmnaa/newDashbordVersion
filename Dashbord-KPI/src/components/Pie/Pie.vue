@@ -23,7 +23,7 @@ import {
   CategoryScale,
   LinearScale,
   TimeScale,
-  TimeSeriesScale,
+  TimeSeriesScale
 } from "chart.js";
 import "chartjs-adapter-date-fns";
 
@@ -35,6 +35,7 @@ ChartJS.register(
   LinearScale,
   TimeScale,
   TimeSeriesScale,
+  ChartDataLabels
 );
 
 const { data, shiftName, labels } = defineProps({
@@ -83,30 +84,33 @@ const chartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
   barPercentage: 0.7,
-  plugins: {
-    legend: {
-      display: true,
-      position: "bottom",
-      align: "start",
-      labels: {
-        color: "rgb(0,0,0)", // fontColor remplacé par color dans Chart.js v3+
-        font: { size: 14 },
-        usePointStyle: true,
-        boxWidth: 5,
-        boxHeight: 3,
-      },
+plugins: {
+  legend: {
+    display: true,
+    position: "bottom",
+    align: "start",
+    labels: {
+      color: "#000",
+      font: { size: 14 },
+      usePointStyle: true,
+      boxWidth: 5,
+      boxHeight: 3,
     },
-    datalabels: showLabels
-      ? {
-          anchor: "end",
-          align: "top",
-          color: labelColor,
-          padding: -5,
-          font: { weight: "bold", size: 12 },
-          formatter: (value) => `${value}`,
-        }
-      : false,
   },
+
+  datalabels: {
+    anchor: "end",   // 🔹 colle le texte en haut de la barre
+    align: "top",    // 🔹 position au-dessus
+    offset: 4,       // 🔹 espace entre barre et texte
+    color: "#000",
+    font: {
+      weight: "bold",
+      size: 12,
+    },
+    formatter: (value) => value,
+  },
+}
+,
   elements: { bar: { borderSkipped: false } },
   scales: {
     x: {

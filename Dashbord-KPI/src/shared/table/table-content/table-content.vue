@@ -1,5 +1,5 @@
 <template>
-  <div class="table__content">
+  <div class="table__content" >
     <slot/>
   </div>
 </template>

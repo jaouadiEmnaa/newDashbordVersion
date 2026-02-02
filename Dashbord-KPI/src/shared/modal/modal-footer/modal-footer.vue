@@ -1,5 +1,5 @@
 <template>
-  <div class="footer">
+  <div class="modal_footer">
     <slot />
   </div>
 </template>

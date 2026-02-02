@@ -2,8 +2,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-direction: row;
   border-bottom: 1px solid #d5d5d5;
   padding: 5px;
+ 
+  
+  
 
   .name{
     font-size: 17px;
@@ -25,4 +29,8 @@
   }
 
   
+}
+
+.configure-content:hover{
+  background-color: #7ebac342;
 }

@@ -1,5 +1,5 @@
 <template>
-  <div class="content">
+  <div class="modal_content">
     <slot />
   </div>
 </template>
