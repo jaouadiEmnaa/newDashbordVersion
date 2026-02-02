@@ -6,10 +6,12 @@
         <th
           v-for="(column, index) in columnsName"
           :key="index"
-          :style="{ width: columnsWidth[index], textAlign: 'center' }"
+          :style="{ width: columnsWidth[index], textAlign: 'center' }" style="border:1px solid red"
         >
           {{ column }}
+          <img src="../../assets/icons/Sorting.svg" v-if="sortableColumns.includes(column)" @click="emit('sort',column)">
         </th>
+          
       </tr>
     </thead>
 
@@ -22,17 +24,19 @@
           :style="{ width: columnsWidth[colIndex], textAlign: 'center' }"
         >
           {{ row[col] }}
+
         </td>
+       
       </tr>
     </tbody>
   </table>
 </template>
 
 
-<script>
+<script setup>
   import './list.scss';
-export default {
-  props: {
+ defineProps({
+
     width: {
       type: String,
       default: "",
@@ -50,6 +54,12 @@ export default {
       type: Array,
       default: () => [],
     },
-  },
-};
+   
+   sortableColumns:{
+      type:Array,
+      default:()=>[]
+    }
+ }) 
+
+ const emit=defineEmits(['sort'])
 </script>

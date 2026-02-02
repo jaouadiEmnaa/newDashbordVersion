@@ -28,9 +28,10 @@
 
 <script setup>
 import "./header.scss";
-import {  ref, onMounted } from 'vue'
+import {  ref, onMounted,watch } from 'vue';
+import { useRoute } from "vue-router";
 
-
+const route = useRoute();
 const activeItem = ref("Dashboard");
 const currentTime=ref('');
 const emit=defineEmits('theme')
@@ -41,7 +42,21 @@ const items = [
   { label: "Configure", to: "/configure" },
   { label: "Settings", to: "/settings" }
 ];
+const updateActiveItem = () => {
+  const current = items.find(item => item.to === route.path);
+  activeItem.value = current ? current.label : "Dashboard";
+};
 
+// initialisation
+updateActiveItem();
+
+// surveille les changements de route
+watch(
+  () => route.path,
+  () => {
+    updateActiveItem();
+  }
+);
 function updateTime() {
  
       const now = new Date();
