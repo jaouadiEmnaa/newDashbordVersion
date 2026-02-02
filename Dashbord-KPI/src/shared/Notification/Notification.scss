@@ -1,0 +1,51 @@
+.Notification__card {
+  width: 500px;
+  height:250px;
+  border-radius: 10px;
+  padding: 20px;
+  //background-color: rgba(234, 234, 234, 1);
+
+  .card__header {
+    //height: 10vh;
+  }
+
+  .card__content {
+    height: 30vh;
+    display: flex;
+    justify-content: space-around;
+    flex-direction: column;
+
+    .card__image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      .notification {
+        font-family: Lufga;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 27px;
+      }
+    }
+
+    .card__description {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      .description {
+        font-family: Lufga;
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 20px;
+        color: rgba(138, 138, 138, 1);
+      }
+    }
+  }
+}
+
+.card__header {
+  img {
+    float: right;
+  }
+}
