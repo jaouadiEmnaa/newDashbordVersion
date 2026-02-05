@@ -37,5 +37,27 @@ const chartData = computed(() => ({
   ],
 }));
 
+const chartOptions = computed(() => ({
+
+    layout: {
+      padding: {
+        top: 12,
+      },
+    },
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      title: { align: "start", color: "black" },
+    datalabels: {
+      //position au-dessus
+      //espace entre barre et texte
+    color: "#7F7F7F",
+    font: {
+      weight:800,
+      size: 12,
+    },
+    formatter: (value) => value,
+  }}}))
 // Optional: chart options
 </script>

@@ -1,9 +1,22 @@
 <template>
   
   <div class="configure-content" v-for="(item,index) in data" >
-    <div v-for="(value,key) in item">
-      <span class="name">{{ key }}:</span>
-      <span class="value" :class="{highlight:key.toUpperCase()=='CYCLETIME'}">{{ value }}</span>
+      <div style=" width:80%; display: flex;flex-direction: row;align-items: center;">
+      <div style="width:30%">
+      <span class="name" style="width:60%">lineName:</span>
+       <span>{{ item['lineName'] }}</span>
+       </div>
+       
+       <div style="width:30%">
+         <span class="name">productName:</span>
+       
+       <span>{{ item['productName'] }}</span>
+        </div>
+         <span class="name">cycleTime:</span>
+       <span class="highlight">{{ item['cycleTime'] }}s</span>
+
+      <!--span v-if="key.toUpperCase()=='CYCLETIME' " class="value highlight" >{{ value }}s</span>
+        <span v-else class="value" >{{ value }}</span-->
     </div>
      <Button
       buttonSize="small"
@@ -53,6 +66,7 @@
       >
     <ConfirmDelete v-if="confirmDelete" @closeModal="confirmDelete=!confirmDelete" @delete="deleteItem"></ConfirmDelete>
     </div>
+    
 </template>
 
 <script setup>
@@ -71,6 +85,7 @@ let itemDeleted={};
 
 function update(item){
     //console.log(item)
+    console.log(item);
     itemUpdated.value=item
      openModal.value=true;
 }

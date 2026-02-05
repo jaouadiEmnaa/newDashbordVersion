@@ -9,17 +9,17 @@
 
     <div class="container_content" >
      <div class="row">
-      <Card width='35%' height="300px" title="OEE">
+      <Card width='35%' height="300px" title="TRG">
         <template #content>
           <div style="width:100%">
           <div class="content__card__header">
           <p>Current:45% </p>
           </div>
           <div class="content__card__content" >
-          <div style="display: flex;align-items: center;flex-direction: column;justify-content: space-between;width:60%">
+          <div style="display: flex;align-items: center;flex-direction: column;justify-content: space-between;width:70%">
           
-          <TextIcon width="97%" :icon="Time" name="Current Cyle Time" value="00:05:96" iconWidth="25px" iconHeight="25px" color="rgba(237, 147, 107, 1)"></TextIcon>
-          <TextIcon width="97%" :icon="Time" name="Theoretical Cyle Time" value="00:05:96" iconWidth="25px" iconHeight="25px" ></TextIcon></div>
+          <TextIcon width="95%" :icon="Time" name="Current Cyle Time" value="00:05:96" iconWidth="25px" iconHeight="25px" color="rgba(237, 147, 107, 1)"></TextIcon>
+          <TextIcon width="95%" :icon="Time" name="Theoretical Cyle Time" value="00:05:96" iconWidth="25px" iconHeight="25px" ></TextIcon></div>
           <Doughnt :dataList="datListOee"></Doughnt>
           
           </div>
@@ -27,16 +27,22 @@
         </template>
       </Card> 
 
-      <Card width='35%' height="300px" title="Quality">
+      <Card width='35%' height="300px" title="Pick up Rate">
         <template #content>
           <div style="width:100%">
           <div class="content__card__header">
           <p>Total Count:1405 </p>
           </div>
           <div class="content__card__content" >
-          <div style="display: flex;align-items: center;flex-direction: column;justify-content: space-between;width:50%;">
-          <TextIcon width="95%" :icon="passIcon"  value=" 1200 Pass" iconWidth="25px" iconHeight="25px" ></TextIcon>
-          <TextIcon width="95%" :icon="failIcon"  value="342 Fail" iconWidth="25px" iconHeight="25px" ></TextIcon></div>
+          <div style="display: flex;align-items: center;flex-direction:row;justify-content: space-between;width:27%;border:1px solid blue">
+          <p style="color: #878787;font-family:'Lufga';font-size: 20px;">Current:</p>
+          <p>99.95%</p>
+        
+        
+        </div> 
+
+
+         
           <Doughnt :dataList="datListOee" :backgroundColorList="['rgba(23, 155, 174, 1)', 'rgba(237, 147, 107, 1)']"></Doughnt>
           
           </div>
@@ -46,7 +52,7 @@
         <Card width='28%' height="300px" title="Top Defected Feeder">
         <template #content>
           <div width="100%" style="overflow: auto;height:250px" class="list__scroll">
-          <List :columnsName="columnsName"   :dataList="dataListFeeder" :sortableColumns="sortableColumns" width="100%" :columnsWidth="['30%', '40%', '']" @sort="sortList"></List>
+          <List :columnsName="columnsName"   :dataList="dataListFeeder" :sortableColumns="sortableColumns" width="100%" :columnsWidth="['30%', '40%', '']" @sortAsc="sortListAsc" @sortDesc="sortListDesc"></List>
           </div>
         </template>
       </Card>
@@ -80,7 +86,7 @@
         
            
              <div width="100%" style="overflow: auto;height:250px" class="list__scroll">
-          <List :columnsName="rejectColumnsName"   :dataList="TopRejectedRate" width="100%" :columnsWidth="['30%', '50%', '']":sortableColumns="sortablerejectColumns"  @sort="sortListRejectsRate"></List>
+          <List :columnsName="rejectColumnsName"   :dataList="TopRejectedRate" width="100%" :columnsWidth="['30%', '50%', '']":sortableColumns="sortablerejectColumns"  @sortAsc="sortListRejectsRateAsc" @sortDesc="sortListRejectsRateDes"></List>
           </div>
           
         
@@ -112,17 +118,17 @@ const machineList=['Npm','verificationStation','Aoi','line_SMT'];
 const visibility=ref(false);
 const datListOee=ref([20,40]);
 const shiftName=ref("Morning");
-const labels = ref(["2026-02-01T08:00:00","2026-02-01T09:00:00","2026-02-01T12:00:00"]);
+const labels = ref(["2026-02-03T08:00:00","2026-02-03T09:00:00","2026-02-03T12:00:00"]);
 const plannedList=ref([[60, 40, 70],[60, 50, 90]])
 
 
-const labelsOee=ref(["2026-02-01T08:00:00", "2026-02-01T09:00:00", "2026-02-01T12:00:00","2026-02-01T13:00:00"]);
+const labelsOee=ref(["2026-02-03T08:00:00", "2026-02-03T09:00:00", "2026-02-03T12:00:00"]);
 const oeePerHourdata=ref([60, 40, 70,22]);
 
 const columnsName= ["PartName", "FeederPosition", "Quantity"];
 const sortableColumns=["Quantity"];
 const sortablerejectColumns=["Quantity","Cost"];
-const rejectColumnsName=["PartName","Quantity","Cost"]
+const rejectColumnsName=["PartName","Cost"]
 
 const dataListFeeder=ref([
             {
@@ -132,31 +138,31 @@ const dataListFeeder=ref([
             
             }, 
               {
-              PartName: "component1",
+              PartName: "component2",
               FeederPosition:"Reference y",
               Quantity: "6",
             
             },
               {
-              PartName: "component1",
+              PartName: "component3",
               FeederPosition:"Reference z",
               Quantity: "7",
             
             },
               {
-              PartName: "component1",
+              PartName: "component4",
               FeederPosition:"Reference x",
               Quantity: "50",
             
             },
               {
-              PartName: "component1",
+              PartName: "component5",
               FeederPosition:"Reference x",
               Quantity: "10",
             
             },
               {
-              PartName: "component1",
+              PartName: "component",
               FeederPosition:"Reference x",
               Quantity: "30",
             
@@ -167,20 +173,18 @@ const dataListFeeder=ref([
           const TopRejectedRate=ref([
             {
               PartName: "component1",
-              Quantity:"10",
               Cost: "7$",
             
             }, 
             
                {
               PartName: "component2",
-              Quantity:"5",
               Cost: "50$",
             
             }, 
               {
               PartName: "component3",
-              Quantity:"20",
+
               Cost: "5$",
             
             }, 
@@ -193,25 +197,39 @@ function selectItem(item){
 
 }
 
-function sortListRejectsRate(item){ 
-  console.log(item)
-  if(item=='Cost'){
+function sortListRejectsRateDes(){ 
+
+   TopRejectedRate.value.sort((a, b) => {
+    const costA = parseFloat(a.Cost.replace("$",""));
+    const costB = parseFloat(b.Cost.replace("$",""));
+    return costA - costB; // croissant
+ 
+}) }
+
+
+function sortListRejectsRateAsc(){ 
+
    TopRejectedRate.value.sort((a, b) => {
     const costA = parseFloat(a.Cost.replace("$", ""));
     const costB = parseFloat(b.Cost.replace("$", ""));
-    return costA - costB; // croissant
+    return costB- costA; // croissant
   });} 
 
-  else{
-    TopRejectedRate.value.sort((a, b) => {
-    return a.Quantity - b.Quantity; // croissant
-  }); 
-  }
-} 
 
-function sortList(){
+
+function sortListAsc(){
 dataListFeeder.value.sort((a, b) => {
     return a.Quantity - b.Quantity; // croissant
+  }); 
+
+
+} 
+
+
+
+function sortListDesc(){
+dataListFeeder.value.sort((a, b) => {
+    return b.Quantity - a.Quantity; // croissant
   }); 
 
 

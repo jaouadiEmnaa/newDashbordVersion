@@ -6,10 +6,11 @@
         <th
           v-for="(column, index) in columnsName"
           :key="index"
-          :style="{ width: columnsWidth[index], textAlign: 'center' }" style="border:1px solid red"
+          :style="{ width: columnsWidth[index], textAlign: 'center' }" 
         >
           {{ column }}
-          <img src="../../assets/icons/Sorting.svg" v-if="sortableColumns.includes(column)" @click="emit('sort',column)">
+          <img  src ="../../assets/icons/Up.svg" v-if="sortableColumns.includes(column) && showIcon==false" @click="sortedAsc">
+          <img src ="../../assets/icons/Down.svg" v-if="sortableColumns.includes(column) && showIcon==true" @click="sortedDes">
         </th>
           
       </tr>
@@ -35,6 +36,7 @@
 
 <script setup>
   import './list.scss';
+  import {ref} from 'vue';
  defineProps({
 
     width: {
@@ -61,5 +63,19 @@
     }
  }) 
 
- const emit=defineEmits(['sort'])
+
+//const down=ref(false);
+ const emit=defineEmits(['sortAsc','sortDesc'])
+ const showIcon=ref(false)
+
+ function sortedAsc(column){
+  console.log("asc")
+  emit('sortAsc',column);
+  showIcon.value=true
+ } 
+
+function sortedDes(column){
+  emit('sortDesc',column);
+  showIcon.value=false
+ } 
 </script>

@@ -8,10 +8,19 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "serve": "vite  ./environnement/.env.local vite",
+    "serve:itt": "vite ./environnement/.env.itt vite",
+    "serve:uat": "vite --mode uat",
+    "serve:prod": "vite ./environnement/.env.prod vite --mode production",
+    "build": "vite ./environnement/.env.local vite build",
+    "build:itt": "vite ./environnement/.env.itt vite build",
+    "build:uat": "vite ./environnement/.env.uat vite build",
+    "build:local": "vite ./environnement/.env.local vite build",
+    "build:prod": "vite ./environnement/.env.prod vite --mode production",
     "preview": "vite preview"
   },
   "dependencies": {
+    "axios": "^1.13.4",
     "chart.js": "^4.5.1",
     "chartjs-adapter-date-fns": "^3.0.0",
     "chartjs-plugin-datalabels": "^2.2.0",
@@ -21,6 +30,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.3",
+    "@vue/cli-service": "^5.0.9",
+    "dotenv-cli": "^11.0.0",
     "sass-embedded": "^1.97.2",
     "vite": "^7.3.0",
     "vite-plugin-vue-devtools": "^8.0.5"

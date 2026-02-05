@@ -83,9 +83,9 @@
         </template>
   </modal>
 
-  <Notification notification="success" description="cycleTime" v-if="notif==true"></Notification> 
+  <!--Notification notification="success" description="cycleTime" v-if="notif==true"></Notification--> 
 
-     <div v-if="notifSuccess==true" >
+     <div v-if="notifSuccess" >
           <Notification   notification="success"  description="The cycle Time has been successfully added" @closeNotif="notifSuccess=false"  ></Notification>
          </div> 
 
@@ -100,22 +100,24 @@ import InputField from "@/shared/input-field/input-field.vue";
 import modal from "@/shared/modal/modal.vue";
 import Label from "@/shared/label/label.vue";
 import Button from "@/shared/button/button.vue";
-import {ref} from 'vue';
+import { cycleTimeService } from "@/services/cycleTimeService";
+import {onMounted, ref} from 'vue';
 import Notification from "@/shared/Notification/Notification.vue";
-const lineList = ["Line1"];
-const productList = ["Product1","product2","product3"];
+const lineList = ["Deltec THT Line"];
+let productList = ["Product1","product2","product3"];
 const showLine=ref(false);
 const showproducts=ref(false);
 const selectedLineValue=ref('select Line');
 const selectedproductValue=ref('select Product');
 const emit=defineEmits(['closeModal']);
 const notifSuccess=ref(false);
-const notifFailed=ref(false)
+const notifFailed=ref(false);
+const notif=ref(false);
 const disabledstate=ref(true);
 const cycleTimeData={
-  "lineName":'',
-  "product":'',
-  "cycleTime":''
+  "lineName":"",
+  "productName":"",
+  "cycleTime":""
 }
 
 function selectedLine(item){
@@ -126,13 +128,13 @@ function selectedLine(item){
 
 function selectedProduct(item){
   selectedproductValue.value=item;
-  cycleTimeData.product=item
+  cycleTimeData.productName=item;
   showproducts.value=false;
 } 
 
 function CycleTimeValue(item){
   cycleTimeData.cycleTime=item;
-  if(cycleTimeData.cycleTime!=''&& cycleTimeData.product!='' &&cycleTimeData.lineName!='' ){
+  if(cycleTimeData.cycleTime!=''&& cycleTimeData.productName!='' &&cycleTimeData.lineName!='' ){
      disabledstate.value=false
   } 
   else {
@@ -140,10 +142,37 @@ function CycleTimeValue(item){
   }
 }
 
-function save(){
-  console.log(cycleTimeData)
-  notifSuccess.value=true;
-  emit('closeModal');
+function fetchProducts(){
+  cycleTimeService.fetchAllProducts().then((response)=>{
+    productList=response.data.data;
+  })
   
-}
+    .catch((error) => {
+      console.error("Erreur lors du fetch des produits:", error);
+    });
+  
+} 
+function save(){
+  console.log(JSON.stringify(cycleTimeData));
+  
+  cycleTimeService.postProduct(cycleTimeData).then((response)=>{
+    console.log(response)
+    notif.value=true;
+    notifSuccess.value=true;
+     
+  emit('closeModal');
+
+  }).catch((error)=>{
+     console.error("Erreur lors du fetch des produits:", error);
+      notif.value=true;
+      notifFailed.value=true;
+  })
+  
+  //emit('closeModal');
+  
+} 
+
+onMounted(()=>{
+  fetchProducts();
+})
 </script>

@@ -1,8 +1,10 @@
 <template>
   <div class="configure__layout">
     <div class="configure__header">
-      <div style="padding-left:30px">Cycle Time</div>
-      <div style="padding-left:30px">Cycle Time informations</div>
+      <div style="padding-left: 30px; font-weight: 600">Cycle Time</div>
+      <div style="padding-left: 30px; color: rgba(164, 164, 164, 1)">
+        Cycle Time informations
+      </div>
       <div style="display: flex; justify-content: flex-end">
         <Button
           variant="outline"
@@ -24,7 +26,6 @@
         z-index: 999;
       "
       v-if="openModalAdd"
-
     >
       <div
         width="350px"
@@ -36,14 +37,10 @@
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
-        " 
-      
+        "
       >
-        <addCycleTime @closeModal="closeModal">
-          
-          
-        </addCycleTime>
-    </div>
+        <addCycleTime @closeModal="closeModal"> </addCycleTime>
+      </div>
     </div>
 
     <Table height="400px" class="configure__content">
@@ -58,7 +55,7 @@
             width="130px"
             :visible="showLineList"
             @toggle="showLineList = !showLineList"
-            @select="selectLine"
+            @select="filtrerByLine"
             :style="{
               border: '1px solid #d4d4d5',
               boxShadow: '0 1px 3px 0 #d4d4d5, 0 0 0 1px #d4d4d5',
@@ -74,7 +71,7 @@
               width="130px"
               :visible="showProductList"
               @toggle="showProductList = !showProductList"
-              @select="selectProdct"
+              @select="filtrerByProduct"
               :style="{
                 border: '1px solid #d4d4d5',
                 boxShadow: '0 1px 3px 0 #d4d4d5, 0 0 0 1px #d4d4d5',
@@ -84,25 +81,32 @@
         </div>
       </template>
       <template #table_content>
-        <configureContent :data="paginatedData" @delete="handeDelete"></configureContent>
+        <configureContent
+          :data="data"
+          @delete="handeDelete"
+        ></configureContent>
       </template>
       <template #table_footer>
         <pagination
-          :currentPage=currentPage
-          :totalPages=totalPages
+          :currentPage="currentPage"
+          :totalPages="totalPages"
           :dataList="data"
-          @changePage="currentPage = $event"
+          @changePage="getCycleTimeList"
         ></pagination>
       </template>
     </Table>
 
     <div>
       <div class="configure__card__footer">
-        <p style="padding-left: 30px">Cost Component Information</p>
-        <p style="padding-left: 30px">Upload File</p>
+        <p style="padding-left: 30px; font-weight: 600">
+          Cost Component Information
+        </p>
+        <p style="padding-left: 30px; color: rgba(164, 164, 164, 1)">
+          Upload File
+        </p>
       </div>
-     <CostInformation></CostInformation>
-  </div>
+      <CostInformation></CostInformation>
+    </div>
   </div>
 </template>
 <script setup>
@@ -112,64 +116,144 @@ import Table from "@/shared/table/table.vue";
 
 import addCycleTime from "@/components/modals/add-cycleTime-modal/add-cycleTime.vue";
 import "./configure.scss";
-import { ref,computed } from "vue";
+import { ref, computed } from "vue";
 import configureContent from "@/components/configure-Content/configure-content.vue";
 import pagination from "@/shared/pagination/pagination.vue";
 import DropdownSelection from "@/shared/dropdown-selection/dropdown-selection.vue";
 import CostInformation from "@/components/cost-Information/cost-information.vue";
-
+import { cycleTimeService } from "@/services/cycleTimeService";
+import { eventBus } from "../../services/eventBus";
+import { onMounted, onUnmounted } from 'vue';
 
 let data = ref([
-  { Line: "NMP15", Product: "P14785448", CycleTime: "45s" },
-  { Line: "NMP15", Product: "P14785447", CycleTime: "45s" },
+  { Line: "NMP15", Product: "P147854488888", CycleTime: "45s" },
+  { Line: "NMP15", Product: "P1478----5447", CycleTime: "45s" },
   { Line: "NMP18", Product: "P14785447", CycleTime: "45s" },
+  { Line: "NMP14", Product: "P14785777447", CycleTime: "45s" },
   { Line: "NMP14", Product: "P14785447", CycleTime: "45s" },
+  { Line: "NMP14", Product: "P147858447", CycleTime: "45s" },
   { Line: "NMP14", Product: "P14785447", CycleTime: "45s" },
-   { Line: "NMP14", Product: "P14785447", CycleTime: "45s" },
-    { Line: "NMP14", Product: "P14785447", CycleTime: "45s" },
 ]);
 
-const currentPage = ref(1)
-const itemsPerPage = 5
+let currentPage = ref(1);
+let itemsPerPage = 5;
 
-const totalPages = computed(() =>
-  Math.ceil(data.value.length / itemsPerPage)
-)
+let totalPages = ref(1);
 
-const paginatedData = computed(() => {
-  const start = (currentPage.value - 1) * itemsPerPage
-  return data.value.slice(start,start + itemsPerPage)
-})
+
 const linedefaultValue = ref("Line N°");
 const productdefaultValue = ref("Product");
-const lineList = ["Line1"];
-const productList = ["Product1", "product2","product3"];
+const lineList = ["Deltec THT Line"];
+let productList = ["Product1", "product2", "product3"];
 const showLineList = ref(false);
 const showProductList = ref(false);
 const openModalAdd = ref(false);
 
+function getProductByName() {
+  cycleTimeService
+    .fetchProducts()
+    .then((response) => {
+      console.log(response.data.data);
+      productList = response.data.data;
+    })
+    .catch((error) => {
+      console.error("Erreur lors du fetch des produits:", error);
+    });
+}
 
 function openModal() {
   openModalAdd.value = true;
 }
 
-function closeModal(){
+function closeModal() {
   openModalAdd.value = false;
 }
 
-function handeDelete(item){
-   data.value = data.value.filter(el => el !== item)
-   console.log(data.value);
-} 
-
- function selectLine(item){
-linedefaultValue.value=item;
-showLineList.value=false;
-} 
-
-
- function selectProdct(item){
-productdefaultValue.value=item;
-showProductList.value=false;
+function handeDelete(item) {
+  data.value = data.value.filter((el) => el !== item);
+  console.log(data.value);
 }
+
+
+onMounted(() => {
+  getProductByName();
+  getCycleTimeList();
+   eventBus.on('itemUpdated', () => {
+     getCycleTimeList();
+  });
+}); 
+
+
+
+
+onUnmounted(() => {
+  eventBus.off('itemUpdated');
+});
+function getCycleTimeList(page = 1) {
+
+     console.log('getCycleTimeList')
+    
+      cycleTimeService
+        .fetchCycleTime(page,itemsPerPage)
+        .then((response) => {
+          console.log(response["data"]["data"]["items"]);
+          data.value = response["data"]["data"]["items"];
+          console.log(data)
+          currentPage.value = response["data"]["data"]["currentPage"];
+          totalPages.value = response["data"]["data"]["totalPages"];
+          //this.getProduct();
+        })
+        .catch((error) => {
+          console.error("Erreur API :", error);
+        });
+
+    } 
+
+
+
+     function filtrerByProduct(item) {
+      //this.showDropDown = false;
+      console.log(item)
+  productdefaultValue.value = item;
+  showProductList.value = false;
+  
+
+        cycleTimeService
+          .fetchCycleTime(1,5,item).then((response) => {
+            data.value = response["data"]["data"]["items"].map(({ id, ...rest }) => rest);
+            currentPage.value = response["data"]["data"]["currentPage"];
+            totalPages.value = response["data"]["data"]["totalPages"];
+            
+          }).catch((error) => {
+            console.error("Erreur API :", error);
+            //this.existElement = false;
+
+          });
+
+
+      }
+  
+    ;
+  
+
+     function filtrerByLine(item) {
+      //this.showDropDown = false;
+      //console.log(item)
+  linedefaultValue.value = item;
+  showLineList.value = false;
+    
+  
+        cycleTimeService.fetchCycleTime(1,5,"",item).then((response) => {
+          data.value = response["data"]["data"]["items"].map(({ id, ...rest }) => rest);
+          currentPage.value = response["data"]["data"]["currentPage"];
+          totalPages.value = response["data"]["data"]["totalPages"];
+          //this.existElement = true
+        }).catch((error) => {
+          console.error("Erreur API :", error);
+          //this.existElement = false;
+          //alert("error")
+        });
+      }
+
+
 </script>
