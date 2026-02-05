@@ -53,9 +53,7 @@ const { data, shiftName, labels } = defineProps({
   },
 });
 
-//const labels = ["2026-01-29T08:00:00","2026-01-29T09:00:00","2026-01-29T12:00:00"];
-const showLabels = true;
-const labelColor = "#000";
+
 
 
 // Chart Data
@@ -99,12 +97,12 @@ plugins: {
   },
 
   datalabels: {
-    anchor: "end",   // 🔹 colle le texte en haut de la barre
-    align: "top",    // 🔹 position au-dessus
-    offset: 4,       // 🔹 espace entre barre et texte
-    color: "#000",
+    anchor: "end",   //colle le texte en haut de la barre
+    align: "top",    //position au-dessus
+    offset:-6,       //espace entre barre et texte
+    color: "#7F7F7F",
     font: {
-      weight: "bold",
+      weight:800,
       size: 12,
     },
     formatter: (value) => value,

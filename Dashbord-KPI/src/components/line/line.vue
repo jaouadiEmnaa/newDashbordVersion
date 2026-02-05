@@ -12,7 +12,7 @@
 
 <script setup>
 import { Line } from "vue-chartjs";
-import { computed } from "vue";
+import { computed,ref } from "vue";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -38,7 +38,9 @@ ChartJS.register(
   Tooltip,
 ); 
 
-const { data, labels, shiftName, showLabels }=defineProps({
+const graphColor = ref("");
+
+const { data, labels, shiftName}=defineProps({
   data: {
     type: Array,
     default: () => [],
@@ -88,22 +90,17 @@ const chartOptions = computed(() => ({
     plugins: {
       legend: { display: false },
       title: { align: "start", color: "black" },
-      /*datalabels: this.showLabels
-            ? {
-                anchor: "end",
-                align: "top",
-                color: "#fff" ,
-                offset: -10,
-                font: {
-                  weight: "bold",
-                  size: 12,
-                },
-                formatter: (value, context) =>
-                  context.dataIndex === 0
-                    ? `\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0${value}`
-                    : `${value}`, // espace insécable pour décaler visuellement
-              }
-            : false*/
+    datalabels: {
+    anchor: "end",   //colle le texte en haut de la barre
+    align: "top",    //position au-dessus
+    offset:-6,       //espace entre barre et texte
+    color: "#7F7F7F",
+    font: {
+      weight:800,
+      size: 12,
+    },
+    formatter: (value) => value,
+  },
     },
     scales: {
       x: {
@@ -176,5 +173,10 @@ function getShiftTimeRange(shiftName) {
   };
 
   return shiftTimes[shiftName] || shiftTimes.Morning; // Par défaut, Morning
+} 
+
+function getCssVariable(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
+
 </script>
