@@ -7,16 +7,16 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node init && vite",
     "serve": "vite  ./environnement/.env.local vite",
     "serve:itt": "vite ./environnement/.env.itt vite",
     "serve:uat": "vite --mode uat",
     "serve:prod": "vite ./environnement/.env.prod vite --mode production",
-    "build": "vite ./environnement/.env.local vite build",
-    "build:itt": "vite ./environnement/.env.itt vite build",
-    "build:uat": "vite ./environnement/.env.uat vite build",
-    "build:local": "vite ./environnement/.env.local vite build",
-    "build:prod": "vite ./environnement/.env.prod vite --mode production",
+    "build": "node init && vite ./environnement/.env.local vite build",
+    "build:itt": "node init && vite ./environnement/.env.itt vite build",
+    "build:uat": "node init && vite ./environnement/.env.uat vite build",
+    "build:local": "node init && vite ./environnement/.env.local vite build",
+    "build:prod": "node init && vite ./environnement/.env.prod vite --mode production",
     "preview": "vite preview"
   },
   "dependencies": {
