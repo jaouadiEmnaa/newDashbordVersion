@@ -1,9 +1,9 @@
 import axios from "axios";
 const API_BASE_URL_AllProduct =`${import.meta.env.VITE_APP_URL_Workorder}/Product`;
-const API_BASE_URL_Product =`${import.meta.env.VITE_APP_URL}/Product/ProductsNames`;
+const API_BASE_URL_Product =`${import.meta.env.VITE_APP_URL}/Products/ProductsNames`;
 //const API_BASE_URL_Line = `${process.env.VUE_APP_URL_Line}`;
-const API_BASE_URL_AddProduct =`${import.meta.env.VITE_APP_URL}/Product`;
-const API_BASE_URL_PutProduct=`${import.meta.env.VITE_APP_URL}/Product`;
+const API_BASE_URL_AddProduct =`${import.meta.env.VITE_APP_URL}/Products`;
+const API_BASE_URL_PutProduct=`${import.meta.env.VITE_APP_URL}/Products`;
 
 export const cycleTimeService = {
   fetchAllProducts() {
@@ -34,20 +34,7 @@ export const cycleTimeService = {
   );
   },
 
-  /*fetchCycleTime(pageNumber=1,pageSize=5,productName?: string) { 
-    const params={
-        pageSize: pageSize,
-        pageNumber: pageNumber,
-        lineName: "Deltec THT Line",
-      }
-
-    return axios.get(API_BASE_URL_AddProduct, {
-      params: params,
-      headers: {
-        accept: "application/json",
-      },
-    });
-  },*/ 
+ 
 
 
  fetchCycleTime(pageNumber = 1, pageSize = 5,productName,lineName) {

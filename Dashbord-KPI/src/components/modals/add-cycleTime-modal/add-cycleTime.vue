@@ -103,7 +103,7 @@ import Button from "@/shared/button/button.vue";
 import { cycleTimeService } from "@/services/cycleTimeService";
 import {onMounted, ref} from 'vue';
 import Notification from "@/shared/Notification/Notification.vue";
-const lineList = ["Deltec THT Line"];
+const lineList = ["test-unob"];
 let productList = ["Product1","product2","product3"];
 const showLine=ref(false);
 const showproducts=ref(false);
