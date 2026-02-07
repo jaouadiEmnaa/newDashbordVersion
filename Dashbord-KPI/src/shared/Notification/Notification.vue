@@ -1,7 +1,7 @@
 <template>
-    <div class="Notification__card" :style="{boxShadow:notification==='success'?'0 0 9px #4FC5C2':'0 0 5px red',backgroundColor:backgroundColor}">
-         <div class="card__header" >
-            <img src="../../../src/assets/icons/close.svg"  @click="close()">
+    <div  class="Notification__card" :style="{boxShadow:notification==='success'?'0 0 9px #4FC5C2':'0 0 5px red'}">
+         <div style="float:right">
+            <img src="../../../src/assets/icons/close.svg"  @click="emit('close')">
          </div> 
          <div class="card__content">
                <div class="card__image">
@@ -38,16 +38,15 @@ defineProps({
    description:{
     type:String,
     default:''
-   }
+   },
+   
 })
 
 
+const emit=defineEmits(['close']);
 
 
-function close(){ 
-  this.$emit('closeNotif')
 
-}
 
 
 

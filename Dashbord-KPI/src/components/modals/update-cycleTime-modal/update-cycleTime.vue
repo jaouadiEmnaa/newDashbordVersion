@@ -85,11 +85,17 @@
           
            
         </template>
-  </modal>
+  </modal> 
+
+  
+   
+       
+
 </template>
 
 <script setup>
 import DropdownSelection from "@/shared/dropdown-selection/dropdown-selection.vue";
+import Notification from "@/shared/Notification/Notification.vue";
 import InputField from "@/shared/input-field/input-field.vue";
 import modal from "@/shared/modal/modal.vue";
 import Label from "@/shared/label/label.vue";
@@ -97,9 +103,11 @@ import Button from "@/shared/button/button.vue";
 import { eventBus } from "../../../services/eventBus";
 import {computed,watch, ref} from 'vue';
 import { cycleTimeService } from "../../../services/cycleTimeService";
-const lineList = ["Deltec THT Line"];
+const lineList = ["Test-Unob"];
 const productList = ["Product1","product2","product3"];
 const showLine=ref(false);
+let notifSuccess=ref(false);
+let notifFailed=ref(false);
 const showproducts=ref(false);
 const selectedLineValue=ref('select Line');
 const selectedproductValue=ref('select Product');
@@ -145,21 +153,7 @@ function CycleTimeValue(item){
   }
 }
 
-function save(){
 
-   if(cycleTimeData.lineName==''){
-   cycleTimeData.lineName=props.item?.Line
-   }
-   if(cycleTimeData.product==''){
-      cycleTimeData.product=props.item?.Product
-   }
-   if(cycleTimeData.cycleTime==''){
-    cycleTimeData.cycleTime=props.item?.cycleTime
-   }
-   console.log(cycleTimeData)
-  emit('closeModal');
-  
-} 
 
    async function handleSave() {
     
@@ -184,26 +178,37 @@ function save(){
   cycleTime: cycleTimeData.cycleTime,  // attention à la casse
   productName: cycleTimeData.productName
 });
-        //this.notificationSucess = true;
-        //this.getCycleTimeList(this.currentPage);
-        //this.updateModalShow = false;
-        //this.showModal = false;
-        //this.notificationSucess = true;
+       
+        //notifSuccess.value=true;
+        //notifSuccess.value=true;
         console.log(response)
+          //notifSuccess.value=true;
          emit('closeModal');
+         emit('success');
+         //notifSuccess.value=true;
          eventBus.emit('itemUpdated');
+          //notifSuccess.value=true;
+
+
         setTimeout(() => {
           //this.closeNotif()
-        }, 1000)
+          
+           //notifSuccess.value=true;
+        }, 2000)
 
       } catch (error) {
 
         //this.notificationFailed = true;
         console.error("Error creating product:", error);
+         emit('fail');
         setTimeout(() => {
           //this.closeNotifFail()
         }, 1000)
-      }}
+      }
+    
+     notifSuccess.value=true;
+    
+    }
 
     
 </script>

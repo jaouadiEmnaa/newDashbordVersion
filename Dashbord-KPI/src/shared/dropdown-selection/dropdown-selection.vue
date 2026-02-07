@@ -8,10 +8,12 @@
       boxShadow: boxShadow,
       border: border,
     }"
+
+    
   > 
-    <div class="dropdown-selected">
+    <div class="dropdown-selected"  @click="emit('toggle')">
       <div class="default-text">{{ defaultText }}</div>
-      <img src="../../assets/icons/FullDown.svg" @click="emit('toggle')" />
+      <img src="../../assets/icons/FullDown.svg"  />
     </div>
     <div class="dropdown-menu" v-if="visible" :style="{  maxHeight: menuHeight }">
       <div

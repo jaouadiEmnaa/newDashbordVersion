@@ -45,10 +45,12 @@
             <div style="display: flex;flex-direction: row;">
              <Button
             variant="outline"
-            label="Upload"
+            label="save"
             iconSize="small"
             buttonSize="small"
-            style="margin:5px"
+            style="margin:5px;"
+            :disabledstate="disabledstate"
+             
            
           ></Button>  
 
@@ -60,6 +62,7 @@
       ref="fileInput"
       style="display: none"
       @change="handleFileChange"
+      
     />
     </div>
   </div>
@@ -81,7 +84,8 @@
     //import InputField from '@/shared/input-field/input-field.vue'; 
 
 const fileInput = ref(null);
-const fileName=ref('CostComponent2017')
+const fileName=ref('CostComponent2017');
+let disabledstate=ref(true)
 
 function openFileDialog() {
   fileInput.value.click();
@@ -91,6 +95,7 @@ function handleFileChange(event) {
   if (file) {
     console.log('Fichier sélectionné:', file.name);
     fileName.value=file.name;
+    disabledstate.value=false
     // ici tu peux faire un upload ou autre
   }
 }

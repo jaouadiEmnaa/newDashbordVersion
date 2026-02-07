@@ -143,7 +143,7 @@ let totalPages = ref(1);
 
 const linedefaultValue = ref("Line N°");
 const productdefaultValue = ref("Product");
-const lineList = ["Deltec THT Line"];
+const lineList = ["test-unob"];
 let productList = ["Product1", "product2", "product3"];
 const showLineList = ref(false);
 const showProductList = ref(false);
@@ -170,8 +170,13 @@ function closeModal() {
 }
 
 function handeDelete(item) {
-  data.value = data.value.filter((el) => el !== item);
-  console.log(data.value);
+  //data.value = data.value.filter((el) => el !== item);
+   cycleTimeService.deleteCycleTime(item.id).then((response)=>{
+    console.log(response)
+   }).catch((error)=>{
+    console.log(error)
+   })
+   
 }
 
 
@@ -220,7 +225,7 @@ function getCycleTimeList(page = 1) {
 
         cycleTimeService
           .fetchCycleTime(1,5,item).then((response) => {
-            data.value = response["data"]["data"]["items"].map(({ id, ...rest }) => rest);
+            data.value = response["data"]["data"]["items"];
             currentPage.value = response["data"]["data"]["currentPage"];
             totalPages.value = response["data"]["data"]["totalPages"];
             
@@ -244,7 +249,7 @@ function getCycleTimeList(page = 1) {
     
   
         cycleTimeService.fetchCycleTime(1,5,"",item).then((response) => {
-          data.value = response["data"]["data"]["items"].map(({ id, ...rest }) => rest);
+          data.value = response["data"]["data"]["items"];
           currentPage.value = response["data"]["data"]["currentPage"];
           totalPages.value = response["data"]["data"]["totalPages"];
           //this.existElement = true

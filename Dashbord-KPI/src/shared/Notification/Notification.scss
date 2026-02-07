@@ -3,10 +3,11 @@
   height:250px;
   border-radius: 10px;
   padding: 20px;
-  //background-color: rgba(234, 234, 234, 1);
+  background-color:var(--card-bg);
 
   .card__header {
     //height: 10vh;
+    position:float;
   }
 
   .card__content {
