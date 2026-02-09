@@ -1,7 +1,7 @@
 <template>
   <div class="header">
   
-  <div style="width:80%;display: flex;align-items: center;flex-direction: row;gap:50px">
+  <div style="width:80%;display: flex;align-items:center;flex-direction: row;gap:50px">
   <p class="title">Unobtainium</p>
   <div class="menu">
     <router-link
@@ -16,11 +16,11 @@
     </router-link>
   </div>
 </div>
-  <div style="display: flex;flex-direction: row;align-items:center;justify-content: flex-end;">
+  <div style="display: flex;flex-direction: row;align-items:center;justify-content: flex-end;gap:10px">
   <p class="time" >
         {{ currentTime }}
   </p> 
-  <img class="icon" src="../../assets/icons/light-mode.png" @click="emit('theme')">
+  <img class="icon" :src="iconTheme?lightIcon:darkIcon" @click="theme">
   </div>
   </div>
 
@@ -30,23 +30,35 @@
 import "./header.scss";
 import {  ref, onMounted,watch } from 'vue';
 import { useRoute } from "vue-router";
+import lightIcon from '../../assets/icons/light-mode.png';
+import darkIcon from '../../assets/icons/dark-mode.png';
 
 const route = useRoute();
 const activeItem = ref("Dashboard");
 const currentTime=ref('');
 const emit=defineEmits('theme')
+const iconTheme=ref(true)
 
 
 const items = [
   { label: "Dashboard", to: "/" },
   { label: "Configure", to: "/configure" },
-  { label: "Settings", to: "/settings" }
+  { label: "Settings", to: "" }
 ];
 const updateActiveItem = () => {
   const current = items.find(item => item.to === route.path);
   activeItem.value = current ? current.label : "Dashboard";
-};
+}; 
 
+function theme() {
+  emit('theme');
+  iconTheme.value=!iconTheme.value;
+}
+
+function onItemClick(item) {
+  if (item.label === 'settings') return
+  activeItem.value = item.label
+}
 // initialisation
 updateActiveItem();
 

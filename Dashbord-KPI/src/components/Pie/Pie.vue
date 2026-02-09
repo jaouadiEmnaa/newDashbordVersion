@@ -88,7 +88,7 @@ plugins: {
     position: "bottom",
     align: "start",
     labels: {
-      color: "#000",
+      color: "#7F7F7F",
       font: { size: 14 },
       usePointStyle: true,
       boxWidth: 5,

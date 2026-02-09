@@ -4,17 +4,19 @@
   height:10%;
   display:flex;
   align-items: center;
-  gap:100px;
-  padding-left: 10px;
+  justify-content: space-between;
+  
+  padding: 10px;
   border-bottom: 1px solid rgb(204, 204, 204);
 
 
 
   .header__title{
     color:var(--card-header-color);
-    font-weight:500;
-    font-size: 17px;
+    font-weight:700;
+    font-size: 22px;
     text-transform: capitalize;
+    float: left;
   
     
 
@@ -26,15 +28,15 @@
    
     
   .name{
-    color:#D6D6D6;
-    font-weight:500;
+    color:rgba(135, 135, 135, 1);
+    font-weight:600;
     font-size: 20px;
     text-transform: capitalize;
   } 
 
   .value{
     color:#4D4D4D;
-    font-weight:500;
+    font-weight:600;
     font-size: 20px;
   }}
 

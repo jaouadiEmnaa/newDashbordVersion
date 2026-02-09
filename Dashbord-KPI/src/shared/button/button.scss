@@ -6,8 +6,8 @@
   justify-content: space-around;
   align-items: center;
   cursor: pointer;
-  font-weight: 500;
-  font-family: "Lufga";
+  font-weight: 400;
+  font-family: "Inter";
   text-transform: capitalize;
 
   &-icon--large {
@@ -44,14 +44,14 @@
   &--small {
     width: 95px;
     height: 40px;
-    font-size: 20px;
+    font-size: 18px;
 
   }
 
   &--meduim {
     width: 160px;
     height: 46px;
-    font-size: 22px;
+    font-size: 20px;
   }
 
   &--large {
