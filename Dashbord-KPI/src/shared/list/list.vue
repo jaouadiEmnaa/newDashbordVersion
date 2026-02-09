@@ -1,5 +1,5 @@
 <template>
-  <table :style="{ width }">
+  <table :style="{ width }" v-if=" dataList.length>0">
     <!-- HEADER -->
     <thead>
       <tr>
@@ -24,18 +24,23 @@
           :key="colIndex"
           :style="{ width: columnsWidth[colIndex], textAlign: 'center' }"
         >
-          {{ row[col] }}
+         {{ col === 'cost' ? `$${row[col]}` : row[col] }}
 
         </td>
        
       </tr>
     </tbody>
   </table>
+   <div style="height:100%" v-if="dataList.length==0">
+   <NoData  ></NoData>
+   </div>
+  
 </template>
 
 
 <script setup>
   import './list.scss';
+  import NoData from '../NoData/NoData.vue';
   import {ref} from 'vue';
  defineProps({
 
