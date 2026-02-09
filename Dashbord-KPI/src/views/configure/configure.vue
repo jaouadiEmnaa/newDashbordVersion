@@ -43,7 +43,7 @@
       </div>
     </div>
 
-    <Table height="400px" class="configure__content">
+    <Table height="400px" class="configure__content" v-if="data.length>0">
       <template #table_header>
         <div style="height: 15%">
           <!-- Premier dropdown -->
@@ -96,6 +96,12 @@
       </template>
     </Table>
 
+    <Table v-if="data.length==0"  height="400px" class="configure__content">
+       <template #table_content >
+         <NoData></NoData>
+       </template>
+    </Table>
+
     <div>
       <div class="configure__card__footer">
         <p style="padding-left: 30px; font-weight: 600">
@@ -113,7 +119,7 @@
 import Button from "@/shared/button/button.vue";
 import Add from "../../assets/icons/Add.svg";
 import Table from "@/shared/table/table.vue";
-
+import NoData from "@/shared/NoData/NoData.vue";
 import addCycleTime from "@/components/modals/add-cycleTime-modal/add-cycleTime.vue";
 import "./configure.scss";
 import { ref, computed } from "vue";
@@ -126,13 +132,7 @@ import { eventBus } from "../../services/eventBus";
 import { onMounted, onUnmounted } from 'vue';
 
 let data = ref([
-  { Line: "NMP15", Product: "P147854488888", CycleTime: "45s" },
-  { Line: "NMP15", Product: "P1478----5447", CycleTime: "45s" },
-  { Line: "NMP18", Product: "P14785447", CycleTime: "45s" },
-  { Line: "NMP14", Product: "P14785777447", CycleTime: "45s" },
-  { Line: "NMP14", Product: "P14785447", CycleTime: "45s" },
-  { Line: "NMP14", Product: "P147858447", CycleTime: "45s" },
-  { Line: "NMP14", Product: "P14785447", CycleTime: "45s" },
+
 ]);
 
 let currentPage = ref(1);

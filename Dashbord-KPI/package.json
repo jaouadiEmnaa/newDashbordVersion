@@ -8,15 +8,13 @@
   },
   "scripts": {
     "dev": "vite",
-    "serve": "vite  ./environnement/.env.local vite",
-    "serve:itt": "vite ./environnement/.env.itt vite",
+    "serve:itt": "vite --mode itt",
     "serve:uat": "vite --mode uat",
-    "serve:prod": "vite ./environnement/.env.prod vite --mode production",
-    "build": "vite ./environnement/.env.local vite build",
-    "build:itt": "vite ./environnement/.env.itt vite build",
-    "build:uat": "vite ./environnement/.env.uat vite build",
-    "build:local": "vite ./environnement/.env.local vite build",
-    "build:prod": "vite ./environnement/.env.prod vite --mode production",
+    "serve:prod": "vite --mode production",
+    "build": "vite build",
+    "build:itt": "vite build --mode itt",
+    "build:uat": "vite build --mode uat",
+    "build:prod": "vite build --mode production",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -25,6 +23,7 @@
     "chartjs-adapter-date-fns": "^3.0.0",
     "chartjs-plugin-datalabels": "^2.2.0",
     "date-fns": "^4.1.0",
+    "socket.io-client": "^4.8.3",
     "vue": "^3.5.26",
     "vue-chartjs": "^5.3.3"
   },

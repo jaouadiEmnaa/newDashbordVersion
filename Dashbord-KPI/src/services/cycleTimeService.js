@@ -11,15 +11,11 @@ export const cycleTimeService = {
   }, 
 
    fetchProducts() {
-    console.log(API_BASE_URL_Product);
-    console.log(import.meta.env)
+ 
     return axios.get(`${API_BASE_URL_Product}`);
   },
 
-  /*fetchLines() {
-    console.log("Api" + API_BASE_URL_Line);
-    return axios.get(`${API_BASE_URL_Line}`);
-  },*/
+ 
 
   postProduct(product) {
   return axios.post(
@@ -62,9 +58,6 @@ export const cycleTimeService = {
 
 
   updateCycleTime({ id, productName, cycleTime, lineName="Deltec THT Line" }) {
-    console.log("id:"+id)
-    console.log("productName:"+productName)
-    console.log("cycleTime:"+cycleTime)
     return axios.put(
       API_BASE_URL_PutProduct,
       {
