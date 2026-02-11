@@ -9,7 +9,7 @@
 
     <div class="container_content" >
      <div class="row">
-      <Card width='35%' height="300px" title="TRG" name="Current:" value="45%">
+      <Card width='35%' height="300px" title="TRG" name="Current:" :value="oee">
        
         <template #content>
           <div style="width:100%">
@@ -18,10 +18,10 @@
           </div-->
           <div class="content__card__content" >
           <div style="display: flex;align-items: center;flex-direction: column;justify-content: space-between;width:50%;">
-          
-          <TextIcon width="35vh" :icon="Time" name="Current Cycle Time" :value="currentCycleTime" iconWidth="25px" iconHeight="25px" color="rgba(237, 147, 107, 1)"></TextIcon>
-          <TextIcon width="35vh" :icon="theor" name="Theoretical Cycle Time" :value="idealCycleTime" iconWidth="25px" iconHeight="25px" ></TextIcon></div>
-          
+         
+          <TextIcon width="35vh" :icon="Time" name="Current Cycle Time" :value="currentCycleTime" iconWidth="25px" iconHeight="25px" color="rgba(237, 147, 107, 1)" style="padding: 10px;" ></TextIcon>
+          <TextIcon width="35vh" :icon="theor" name="Theoretical Cycle Time" :value="idealCycleTime" iconWidth="25px" iconHeight="25px"  ></TextIcon></div>
+       
           <Doughnt :dataList="datListOee" style="width:50%"></Doughnt>
           
           </div>
@@ -37,15 +37,15 @@
           </div-->
           <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
           <div style="width:50%">
-          <div style="display: flex;align-items: center;flex-direction:row;justify-content: space-around;width:150px;margin:10px">
+          <div style="display: flex;align-items: center;flex-direction:row;gap:5px;width:150px;margin:10px;">
           <p style="color: #878787;font-family:'Lufga';font-size: 20px;font-weight: 600;">Current:</p>
           <p style="color:rgba(23, 155, 174, 1)">{{ currentPick }}%</p>
       
         </div> 
 
 
-         <div style="display: flex;flex-direction: row;justify-content: space-around;align-items: center;width:150px;margin:10px">
-          <p style="color: #878787;font-family:'Lufga';font-size: 20px;font-weight: 600;">lastShift:</p>
+         <div style="display: flex;flex-direction: row;gap:5px;align-items: center;width:150px;margin:10px">
+          <p style="color: #878787;font-family:'Lufga';font-size: 20px;font-weight: 600;">LastShift:</p>
           <p style="color:rgba(237, 147, 107, 1)">{{ lastPick}}%</p>
          </div>
 
@@ -142,7 +142,7 @@ let currentProductivity=ref('0');
 const labelsOee=ref(["2026-02-03T08:00:00", "2026-02-03T09:00:00", "2026-02-03T12:00:00"]);
 const oeePerHourdata=ref([60, 40, 70,22]);
 
-const columnsName= ["position", "partNumber", "quantity"];
+const columnsName= [ "partNumber","position", "quantity"];
 const sortableColumns=["quantity"];
 const sortablerejectColumns=["cost"];
 const rejectColumnsName=["partNumber","cost"];
@@ -179,26 +179,30 @@ const dataListFeeder=ref([
 
       let SignalRServiceSocket = new SignalRService();
   SignalRServiceSocket.socket.on("metrics", (response) => {
-     console.log(response);
+     console.log(JSON.parse(response));
   //all Data
-  //dataList.value=response.data.data;
+  //dataList.value=response;
   //machines Names
   //data of default machine value:
-  /*defaultMachineData.value=response.data.data.filter((item)=>item.machineName===machineName.value);
+ 
+  defaultMachineData.value=JSON.parse(response).filter((item)=>item.machineName==machineName.value);
+  console.log(defaultMachineData.value)
   labels.value= toRaw(defaultMachineData).value[0].productivities.map((item) =>formatDate(convertToDate(item.hour)));
+  //console.log(toRaw(defaultMachineData).value[0]["MachineName"]);
   plannedList.value[0]= toRaw(defaultMachineData).value[0].productivities.map(p => p.idealProductivity);
   plannedList.value[1]= toRaw(defaultMachineData).value[0].productivities.map(p => p.currentProductivity);
   currentProductivity.value=toRaw(defaultMachineData).value[0].productivities
   .map(p => p.currentProductivity)
   .reduce((acc, val) => acc + val, 0);
-  oee.value=toRaw(defaultMachineData).value[0].oee;
-   shiftName.value=toRaw(defaultMachineData).value[0].shiftName;
+  oee.value=toRaw(defaultMachineData).value[0].oee+'%';
+  shiftName.value=toRaw(defaultMachineData).value[0].shiftName;
   currentCycleTime.value=toRaw(defaultMachineData).value[0].cycleTime;
-  idealCycleTime.value=toRaw(defaultMachineData).value[0].idealCycleTime=="00:00:00"?"NA":toRaw(defaultMachineData).value[0].idealCycleTime;
+  idealCycleTime.value=toRaw(defaultMachineData).value[0].idealCycleTime==null?"NA":toRaw(defaultMachineData).value[0].idealCycleTime;
   labelsOee.value=toRaw(defaultMachineData).value[0].oeePerHours.map((item) =>formatDate(convertToDate(item.hour)));
   oeePerHourdata.value=toRaw(defaultMachineData).value[0].oeePerHours.map(p => p.oee);
-  datListOee.value[0]=oee.value;
-  datListOee.value[1]=100-datListOee.value[0];*/
+  datListOee.value[0]=toRaw(defaultMachineData).value[0].oee;
+  datListOee.value[1]=100-datListOee.value[0];
+  currentCycleTime.value=toRaw(defaultMachineData).value[0].cycleTime
 
      
      
@@ -206,38 +210,20 @@ const dataListFeeder=ref([
      
 
 
-      console.log(data);
       // le nouveau code :
-     })
-function selectItem(item){
+     }) 
 
-  let machine=dataList.value.filter(ele=>ele.machineName==item).map(ele => ({...ele }));
-  const productivitiesRaw = machine[0]["productivities"].map(p => toRaw(p));
-   labels.value=productivitiesRaw.map((item) =>formatDate(convertToDate(item.hour)));
-   plannedList.value[0]=productivitiesRaw.map(p => p.idealProductivity);
-   plannedList.value[1]=productivitiesRaw.map(p => p.currentProductivity);
-   oee.value=machine[0].oee;
-   shiftName.value=machine[0]["shiftName"]
-   
-   //console.log(machine);
-   const oeePerHourRaw = machine[0]["oeePerHours"].map(p => toRaw(p));
-   labelsOee.value=oeePerHourRaw.map((item) =>
-                formatDate(convertToDate(item.hour))
-              );
 
-     /*currentProductivity.value=toRaw(defaultMachineData).value[0].productivities
-  .map(p => p.currentProductivity)
-  .reduce((acc, val) => acc + val, 0);*/
+    
 
-  currentProductivity.value=productivitiesRaw.map(p => p.currentProductivity).reduce((acc, val) => acc + val, 0);
-   oeePerHourdata.value=oeePerHourRaw.map(p => p.oee);
-   currentCycleTime.value=machine[0].cycleTime;
-   idealCycleTime.value=machine[0].idealCycleTime=="00:00:00"?"NA":machine[0].idealCycleTime;
-   datListOee.value[0]=oee.value;
-   datListOee.value[1]=100-datListOee.value[0];
- 
+
+  function selectItem(item){
+
+    
   machineName.value=item;
   visibility.value=false;
+
+  getMetrices();
 
 }
 
@@ -294,30 +280,41 @@ dataListFeeder.value.sort((a, b) => {
       return currentDate; // Retourner l'objet Date avec l'heure définie
     }
 
+function getMachinesList(){
+  metricesService.getMachines().then((response)=>{
+    //console.log(response)
+    machineList.value=response.data.data
+  }) 
+  .catch((error)=>{
+    console.log("error lors du fetch de machines List:"+error)
+  })
+}
+
 function getMetrices(){
- metricesService.fetchMetrices().then((response)=>{
+  console.log(machineName.value)
+ metricesService.fetchMetrices(machineName.value).then((response)=>{
   
-  console.log(response.data.data.map(item=>item.machineName))
+  console.log("getMetrices",response.data.data[0]);
+  //console.log(response.data.data.map(item=>item.machineName))
   //all Data
-  dataList.value=response.data.data;
+  //dataList.value=response.data.data;
   //machines Names
-  machineList.value=response.data.data.map(item=>item.machineName);
+  //machineList.value=response.data.data.map(item=>item.machineName);
   //data of default machine value:
-  defaultMachineData.value=response.data.data.filter((item)=>item.machineName===machineName.value);
-  labels.value= toRaw(defaultMachineData).value[0].productivities.map((item) =>formatDate(convertToDate(item.hour)));
-  plannedList.value[0]= toRaw(defaultMachineData).value[0].productivities.map(p => p.idealProductivity);
-  plannedList.value[1]= toRaw(defaultMachineData).value[0].productivities.map(p => p.currentProductivity);
-  currentProductivity.value=toRaw(defaultMachineData).value[0].productivities
+  defaultMachineData.value=response.data.data[0];
+  labels.value= response.data.data[0].productivities.map((item) =>formatDate(convertToDate(item.hour)));
+  plannedList.value[0]= response.data.data[0].productivities.map(p => p.idealProductivity);
+  plannedList.value[1]= response.data.data[0].productivities.map(p => p.currentProductivity);
+  currentProductivity.value=response.data.data[0].productivities
   .map(p => p.currentProductivity)
   .reduce((acc, val) => acc + val, 0);
-  oee.value=toRaw(defaultMachineData).value[0].oee;
-   shiftName.value=toRaw(defaultMachineData).value[0].shiftName;
-  currentCycleTime.value=toRaw(defaultMachineData).value[0].cycleTime;
-  idealCycleTime.value=toRaw(defaultMachineData).value[0].idealCycleTime=="00:00:00"?"NA":toRaw(defaultMachineData).value[0].idealCycleTime;
-  labelsOee.value=toRaw(defaultMachineData).value[0].oeePerHours.map((item) =>formatDate(convertToDate(item.hour)));
-  oeePerHourdata.value=toRaw(defaultMachineData).value[0].oeePerHours.map(p => p.oee);
- 
-      datListOee.value[0]=oee.value;
+   oee.value=response.data.data[0].oee+'%';
+   shiftName.value=response.data.data[0].shiftName;
+  currentCycleTime.value=response.data.data[0].cycleTime;
+  idealCycleTime.value=response.data.data[0].idealCycleTime==null?"NA":response.data.data[0].idealCycleTime;
+  labelsOee.value=response.data.data[0].oeePerHours.map((item) =>formatDate(convertToDate(item.hour)));
+  oeePerHourdata.value=response.data.data[0].oeePerHours.map(p => p.oee);
+  datListOee.value[0]=response.data.data[0].oee;
    datListOee.value[1]=100-datListOee.value[0];
 
   
@@ -334,20 +331,59 @@ function getMetrices(){
 
 function fetchPickandRate(){
   metricesService.fetchPickRate().then((response)=>{
-    currentPick.value=response.data.data["current"]["pickupRate"];
-    lastPick.value=response.data.data["previous"]["pickupRate"];
-    datListPickUpRate.value[0]=response.data.data["current"]["pickupRate"];
-    datListPickUpRate.value[1]=response.data.data["previous"]["pickupRate"];
+    console.log(response);
+    //console.log(response.data.data["current"]["pickupRate"]==null)
+    currentPick.value=response.data.data["current"]["pickupRate"]==null?0:response.data.data["current"]["pickupRate"];
+    //console.log(currentPick.value);
+    lastPick.value=response.data.data["previous"]["pickupRate"]==null?0:response.data.data["previous"]["pickupRate"];
+    datListPickUpRate.value[0]=response.data.data["current"]["pickupRate"]==null?0:response.data.data["current"]["pickupRate"];
+    console.log(datListPickUpRate.value[0]);
+    datListPickUpRate.value[1]=(100-(response.data.data["current"]["pickupRate"])).toFixed(2);
+    console.log(datListPickUpRate.value[1]);
   }) 
   .catch((error)=>{
       console.log("Error lors du fetch de pich and rate :",error)
   })
 } 
 
+  SignalRServiceSocket.socket.on("pickup", (response) => {
+     let data=JSON.parse(response);
+      currentPick.value=data["current"]["pickupRate"]==null?0:data["current"]["pickupRate"];
+    //console.log(currentPick.value);
+    lastPick.value=data["previous"]["pickupRate"]==null?0:data["previous"]["pickupRate"];
+    datListPickUpRate.value[0]=data["current"]["pickupRate"]==null?0:data["current"]["pickupRate"];
+    console.log(datListPickUpRate.value[0]);
+    datListPickUpRate.value[1]=(100-(data["current"]["pickupRate"])).toFixed(2);
+    
+    })
+ 
 
+     SignalRServiceSocket.socket.on("rejected", (response) => {
+      console.log(response);
+     TopRejectedRate.value=JSON.parse(response);
+    
+    }) 
+    
+       SignalRServiceSocket.socket.on("defects", (response) => {
+      console.log(response);
+      dataListFeeder.value=JSON.parse(response);
+    
+    }) 
+
+     /*SignalRServiceSocket.socket.on("pickup", (response) => {
+     let data=JSON.parse(response);
+      currentPick.value=data["current"]["pickupRate"]==null?0:data["current"]["pickupRate"];
+    //console.log(currentPick.value);
+    lastPick.value=data["previous"]["pickupRate"]==null?0:data["previous"]["pickupRate"];
+    datListPickUpRate.value[0]=data["current"]["pickupRate"]==null?0:data["current"]["pickupRate"];
+    console.log(datListPickUpRate.value[0]);
+    datListPickUpRate.value[1]=(100-(data["current"]["pickupRate"])).toFixed(2);
+    
+    })*/
 
 getMetrices();
 getDefects();
 getRejects();
 fetchPickandRate();
+getMachinesList();
 </script>

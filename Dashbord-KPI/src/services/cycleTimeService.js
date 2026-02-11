@@ -5,6 +5,7 @@ const API_BASE_URL_Product =`${import.meta.env.VITE_APP_URL}/Products/ProductsNa
 const API_BASE_URL_AddProduct =`${import.meta.env.VITE_APP_URL}/Products`;
 const API_BASE_URL_PutProduct=`${import.meta.env.VITE_APP_URL}/Products`;
 
+
 export const cycleTimeService = {
   fetchAllProducts() {
     return axios.get(`${API_BASE_URL_AllProduct}`);

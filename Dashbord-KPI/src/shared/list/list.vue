@@ -3,7 +3,8 @@
     <!-- HEADER -->
     <thead>
       <tr>
-        <th
+        <th 
+          style="text-transform: capitalize;"
           v-for="(column, index) in columnsName"
           :key="index"
           :style="{ width: columnsWidth[index], textAlign: 'center' }" 

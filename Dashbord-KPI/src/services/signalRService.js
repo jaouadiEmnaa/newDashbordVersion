@@ -20,7 +20,23 @@ export default class SignalRService {
       this.socket.on("metrics", (data) => {
         console.log("Metrics by machine received:", data);
         this.handleMetricsByMachine(data); // Appelez une méthode pour traiter les données
-      });
+      }); 
+
+       this.socket.on("pickup", (data) => {
+        console.log("PickUP Rate received:", data);
+        this.handlePickUpRate(data); // Appelez une méthode pour traiter les données
+      }); 
+
+       this.socket.on("defects", (data) => {
+        console.log("defect received:", data);
+        this.handleDefectData(data); // Appelez une méthode pour traiter les données
+      });  
+
+
+        this.socket.on("rejected", (data) => {
+        console.log("reject received:", data);
+        this.handleRejectData(data); // Appelez une méthode pour traiter les données
+      }); 
     }
   
    
@@ -28,6 +44,17 @@ export default class SignalRService {
     handleMetricsByMachine(data) {
       console.log("Handling metrics by machine:", data);
       // Traitez les données reçues ici
+    } 
+
+    handlePickUpRate(data){
+       console.log("Handling PickUpRate:", data);
+    } 
+
+      handleDefectData(data){
+       console.log("Handling Defect:", data);
+    } 
+       handleRejectData(data){
+       console.log("Handling Reject:", data);
     }
     sendMessage(message) {
       this.socket.emit("SendMessage", message);
