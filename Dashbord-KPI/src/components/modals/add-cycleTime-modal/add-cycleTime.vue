@@ -34,7 +34,7 @@
               
           ></Label>
           <DropdownSelection
-          style="position: absolute;top:47%"
+          style="position: absolute;top:47%;border:none "
             :defaultText="selectedproductValue"
             backgroundColor="rgb(243, 243, 243)"
              :visible="showproducts"
@@ -46,13 +46,13 @@
             
           ></DropdownSelection>
           <Label
-              style="position: absolute;top:65%"
+              style="position: absolute;top:62%"
             label="Theoretical Cycle Time"
             placeholder="select Line"
             :required="true"
           ></Label>
 
-          <InputField placeholder="Cycle Time" type="text" style="position: absolute;top:71%;" inputWidth="320px" @keyup="CycleTimeValue"></InputField>
+          <InputField placeholder="Cycle Time" type="text" style="position: absolute;top:70%;" inputWidth="320px" inputHeight="15px" @keyup="CycleTimeValue"></InputField>
           
         </template>
 

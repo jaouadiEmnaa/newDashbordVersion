@@ -4,17 +4,17 @@
       <div style=" width:80%; display: flex;flex-direction: row;align-items: center;justify-content:space-around">
       <div style="width:40%;">
       <span class="name" >lineName:</span>
-       <span>{{ item['lineName'] }}</span>
+       <span class="value">{{ item['lineName'] }}</span>
        </div>
        
        <div style="width:40%">
          <span class="name">productName:</span>
        
-       <span>{{ item['productName'] }}</span>
+       <span class="value">{{ item['productName'] }}</span>
         </div>
         <div>
          <span class="name">cycleTime:</span>
-       <span class="highlight">{{ item['cycleTime'] }}s</span>
+       <span class="highlight" >{{ item['cycleTime'] }}s</span>
        </div>
 
       <!--span v-if="key.toUpperCase()=='CYCLETIME' " class="value highlight" >{{ value }}s</span>

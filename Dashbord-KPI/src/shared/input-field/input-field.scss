@@ -1,10 +1,12 @@
 .input {
   border-radius: 5px;
-  background-color: rgba(243, 243, 243, 1);
+  background-color: var(--input-bg-color);
   display: flex;
   align-items: center;
   flex-direction: row;
   padding: 15px;
+  box-shadow: var(--card-box-shadow);
+  width:100%
 
 
 }
@@ -12,8 +14,8 @@
 input{
   border: none;
   outline: none;
-  background-color: rgba(243, 243, 243, 1);
-  color: rgba(170, 170, 170,1);
+  background-color:  var(--input-bg-color);
+  color: var(--dropDown-text-color);
   font-size: 16px;
   font-weight: 500;
   font-family: "Lufga";
