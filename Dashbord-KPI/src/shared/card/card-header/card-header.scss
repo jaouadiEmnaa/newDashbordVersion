@@ -7,7 +7,7 @@
   justify-content: space-between;
   
   padding: 10px;
-  border-bottom: 1px solid rgb(204, 204, 204);
+  //border-bottom: 1px solid rgb(204, 204, 204);
 
 
 
@@ -28,7 +28,8 @@
    
     
   .name{
-    color:rgba(135, 135, 135, 1);
+    //color:rgba(135, 135, 135, 1);
+    color:var(--card-header-color);
     font-weight:600;
     font-size: 20px;
     text-transform: capitalize;

@@ -30,12 +30,12 @@
   }
 
   &-secondary {
-    background-color: rgba(243, 243, 243, 1);
-    color: rgba(162, 159, 159, 1);
+    background-color: var(--btn-secondary-color);
+    color: var(--btn-secondary-textColor);
   }
 
   &-outline {
-    background-color: rgba(255, 255, 255, 1);
+    background-color:  var(--btn-outline-color);
     color: rgba(79, 197, 194, 1);
     box-shadow: 0 4.47 11.8 2 rgba(79, 197, 194, 0.5);
     border: 1px solid rgba(79, 197, 194, 0.5);

@@ -4,6 +4,7 @@ const API_BASE_URL_Product =`${import.meta.env.VITE_APP_URL}/Products/ProductsNa
 //const API_BASE_URL_Line = `${process.env.VUE_APP_URL_Line}`;
 const API_BASE_URL_AddProduct =`${import.meta.env.VITE_APP_URL}/Products`;
 const API_BASE_URL_PutProduct=`${import.meta.env.VITE_APP_URL}/Products`;
+const API_BASE_URL_UploadFile=`${import.meta.env.VITE_APP_URL}/components/upload`;
 
 
 export const cycleTimeService = {
@@ -83,6 +84,16 @@ export const cycleTimeService = {
         Accept: 'text/plain'
       }
     });
+  } ,
+
+
+
+  uploadFile(formData){
+    return axios.post(
+    API_BASE_URL_UploadFile,
+   formData,
+   
+  );
   }
 };
 

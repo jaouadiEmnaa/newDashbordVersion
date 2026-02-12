@@ -1,11 +1,12 @@
 <template>
   <div class="configure__layout">
-    <div class="configure__header">
-      <div style="padding-left: 30px; font-weight: 600">Cycle Time</div>
-      <div style="padding-left: 30px; color: rgba(164, 164, 164, 1)">
+    <div class="configure__header;" style="display: flex;flex-direction: row;justify-content: space-between;align-items: center;">
+     <div >
+      <p style="padding-left: 30px; font-weight: 600">Cycle Time</p>
+      <p style="padding-left: 30px; color: rgba(164, 164, 164, 1)">
         Cycle Time informations
+      </p>
       </div>
-      <div style="display: flex; justify-content: flex-end">
         <Button
           variant="outline"
           label="Cycle Time"
@@ -15,7 +16,7 @@
           buttonSize="meduim"
           @click="openModal"
         ></Button>
-      </div>
+      
     </div>
     <div
       style="
@@ -45,7 +46,7 @@
 
     <Table height="400px" class="configure__content" v-if="data.length>0">
       <template #table_header>
-        <div style="height: 15%">
+        <div style="height: 15%;padding:5px;">
           <!-- Premier dropdown -->
 
           <DropdownSelection
@@ -56,10 +57,7 @@
             :visible="showLineList"
             @toggle="showLineList = !showLineList"
             @select="filtrerByLine"
-            :style="{
-              border: '1px solid #d4d4d5',
-              boxShadow: '0 1px 3px 0 #d4d4d5, 0 0 0 1px #d4d4d5',
-            }"
+           
           />
 
           <!-- Deuxième dropdown -->
@@ -72,10 +70,7 @@
               :visible="showProductList"
               @toggle="showProductList = !showProductList"
               @select="filtrerByProduct"
-              :style="{
-                border: '1px solid #d4d4d5',
-                boxShadow: '0 1px 3px 0 #d4d4d5, 0 0 0 1px #d4d4d5',
-              }"
+             
             />
           </div>
         </div>

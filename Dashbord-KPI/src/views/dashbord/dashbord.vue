@@ -1,63 +1,92 @@
 <template>
     <div class="container__header" >
        <DropdownSelection style="position: absolute;" :visible="visibility" :default-text="machineName" :menuList="machineList" width="250px" @toggle="visibility=!visibility" @select="selectItem"  :style="{
-    border: '1px solid #d4d4d5',
-    boxShadow: '0 1px 3px 0 #d4d4d5, 0 0 0 1px #d4d4d5'
+  
+
   }" ></DropdownSelection>
     </div>
      
 
     <div class="container_content" >
      <div class="row">
-      <Card width='35%' height="300px" title="TRG" name="Current:" :value="oee">
+      <Card width='35%' height="300px" title="TRG"  color="rgba(237, 147, 107, 1)">
        
         <template #content>
-          <div style="width:100%">
-          <!--div class="content__card__header">
-          <p>Current:{{ oee }}% </p>
-          </div-->
-          <div class="content__card__content" >
-          <div style="display: flex;align-items: center;flex-direction: column;justify-content: space-between;width:50%;">
-         
-          <TextIcon width="35vh" :icon="Time" name="Current Cycle Time" :value="currentCycleTime" iconWidth="25px" iconHeight="25px" color="rgba(237, 147, 107, 1)" style="padding: 10px;" ></TextIcon>
-          <TextIcon width="35vh" :icon="theor" name="Theoretical Cycle Time" :value="idealCycleTime" iconWidth="25px" iconHeight="25px"  ></TextIcon></div>
        
-          <Doughnt :dataList="datListOee" style="width:50%"></Doughnt>
+
+
+          <div style="height:100%; width:100%;display: flex;align-items: center;justify-content: space-around">
+
+            <div style="height:100%;width:50%;">
+              <div style="display: flex;align-items: center;flex-direction: column;justify-content: space-around; width:100%;height:100%">
+                <div style="display: flex;flex-direction: row;width: 100%;align-items: center;">
+                      <p style="color: #878787;font-family:'Lufga';   font-weight:700;
+    font-size: 30px;">Current:</p>
+          <p style="color:rgba(237, 147, 107, 1);font-weight: 700;font-size: 30px;">{{ oee }}</p>
+                </div>
+                
+                
+                           
+          <TextIcon  :icon="Time" name="Current Cycle Time" :value="currentCycleTime" iconWidth="25px" iconHeight="25px" color="rgba(237, 147, 107, 1)"  width="100%" ></TextIcon>
+          <TextIcon  :icon="theor" name="Theoretical Cycle Time" :value="idealCycleTime" iconWidth="25px" iconHeight="25px"  ></TextIcon>
+
           
-          </div>
-          </div>
+
+                
+
+              </div>
+        
+            </div>
+             
+              <div style="height:100%;width:40%;">
+               
+                  <Doughnt :dataList="datListOee" style="width:100%"></Doughnt>
+      
+        
+            </div>
+            </div>
         </template>
       </Card> 
 
       <Card width='35%' height="300px" title="Pick up Rate">
-        <template #content>
-          <div style="width:100%">
-          <!--div class="content__card__header">
-          <p>Total Count:1405 </p>
-          </div-->
-          <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-          <div style="width:50%">
-          <div style="display: flex;align-items: center;flex-direction:row;gap:5px;width:150px;margin:10px;">
-          <p style="color: #878787;font-family:'Lufga';font-size: 20px;font-weight: 600;">Current:</p>
-          <p style="color:rgba(23, 155, 174, 1)">{{ currentPick }}%</p>
-      
-        </div> 
+        <template #content> 
+         
+          <div style="height:100%; width:100%;display: flex;align-items: center;justify-content: space-around;">
 
-
-         <div style="display: flex;flex-direction: row;gap:5px;align-items: center;width:150px;margin:10px">
-          <p style="color: #878787;font-family:'Lufga';font-size: 20px;font-weight: 600;">LastShift:</p>
+            <div style="height:100%;width: 50%;    display: flex;
+    flex-direction: column;
+    justify-content: space-around;">
+              <div style="display: flex;align-items: center;flex-direction: column;justify-content: space-between; width:100%;height:100px;">
+                <div style="display: flex;flex-direction: row;gap:5px;width: 100%;align-items: center;">
+                      <p style="color: #878787;font-family:'Lufga';   font-weight:700;
+    font-size: 30px;">Current:</p>
+          <p style="color:rgba(23, 155, 174, 1);font-weight: 700;font-size: 30px;">{{ currentPick }}%</p>
+                </div>
+                <div style=" display:flex;flex-direction: row;gap:5px;width: 100%;align-items: center;">
+                   <p style="color: #878787;  font-weight:500;
+  font-size:22px;">Last Shift:</p>
           <p style="color:rgba(237, 147, 107, 1)">{{ lastPick}}%</p>
-         </div>
+                </div>
 
-         </div>
+              </div>
+        
+            </div>
+             
+              <div style="height:100%;width:40%;">
 
-          <Doughnt :dataList="datListPickUpRate" :backgroundColorList="['rgba(23, 155, 174, 1)', 'rgba(237, 147, 107, 1)']" style="width:50%"></Doughnt>
+                <Doughnt :dataList="datListPickUpRate" :backgroundColorList="['rgba(23, 155, 174, 1)', 'rgba(237, 147, 107, 1)']" style="width:100%"></Doughnt>
+        
+            </div>
           </div>
-          </div>
+
+ 
+      
+          
+        
           
         </template>
       </Card> 
-        <Card width='28%' height="300px" title="Top 5 Defected Feeder">
+        <Card width='28%' height="300px" title="Top 5 Defected Feeder" >
         <template #content>
           <div width="100%" style="overflow: auto;height:250px" class="list__scroll">
           <List :columnsName="columnsName"   :dataList="dataListFeeder" :sortableColumns="sortableColumns" width="100%" :columnsWidth="['30%', '40%', '']" @sortAsc="sortListAsc" @sortDesc="sortListDesc"></List>
@@ -69,7 +98,7 @@
 
      <div class="row">
      
-      <Card width='35%' height="300px" title="Productivity" name="current:" :value="currentProductivity">
+      <Card width='35%' height="300px" title="Productivity" name="current:" :value="currentProductivity" color="rgba(23, 155, 174, 1)">
 
        
         <template #content>

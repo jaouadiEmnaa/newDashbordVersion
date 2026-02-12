@@ -4,7 +4,7 @@
     <thead>
       <tr>
         <th 
-          style="text-transform: capitalize;"
+          style="text-transform: capitalize;color:var(--coloumn-list-color);font-weight:bold;"
           v-for="(column, index) in columnsName"
           :key="index"
           :style="{ width: columnsWidth[index], textAlign: 'center' }" 
@@ -20,7 +20,7 @@
     <!-- BODY -->
     <tbody>
       <tr v-for="(row, id) in dataList" :key="id">
-        <td
+        <td style="height:40px;font-size: 19px;"
           v-for="(col, colIndex) in columnsName"
           :key="colIndex"
           :style="{ width: columnsWidth[colIndex], textAlign: 'center' }"

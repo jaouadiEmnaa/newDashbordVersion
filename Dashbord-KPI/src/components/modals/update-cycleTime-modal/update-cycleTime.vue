@@ -49,13 +49,13 @@
             
           ></DropdownSelection>
           <Label
-              style="position: absolute;top:65%"
+              style="position: absolute;top:62%"
             label="Theoretical Cycle Time"
             placeholder="select Line"
             :required="true"
           ></Label>
 
-          <InputField :placeholder="item['cycleTime']" type="text"  style="position: absolute;top:71%;" inputWidth="320px" @keyup="CycleTimeValue"></InputField>
+          <InputField :placeholder="item['cycleTime']" type="text"  style="position: absolute;top:71%;" inputHeight="15px" inputWidth="320px" @keyup="CycleTimeValue"></InputField>
           
         </template>
 
