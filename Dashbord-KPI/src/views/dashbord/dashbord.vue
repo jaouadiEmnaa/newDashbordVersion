@@ -28,7 +28,7 @@
                 
                            
           <TextIcon  :icon="Time" name="Current Cycle Time" :value="currentCycleTime" iconWidth="25px" iconHeight="25px" color="rgba(237, 147, 107, 1)"  width="100%" ></TextIcon>
-          <TextIcon  :icon="theor" name="Theoretical Cycle Time" :value="idealCycleTime" iconWidth="25px" iconHeight="25px"  ></TextIcon>
+          <TextIcon  :icon="theor" name="Theoretical Cycle Time" :value="idealCycleTime" iconWidth="25px" iconHeight="25px" width="100%" ></TextIcon>
 
           
 
@@ -40,7 +40,7 @@
              
               <div style="height:100%;width:40%;">
                
-                  <Doughnt :dataList="datListOee" style="width:100%"></Doughnt>
+                  <Doughnt :dataList="datListOee" style="width:100%" :backgroundColorList="['rgba(237, 147, 107, 1)', 'rgba(214, 214, 214, 1)']"></Doughnt>
       
         
             </div>
@@ -74,7 +74,7 @@
              
               <div style="height:100%;width:40%;">
 
-                <Doughnt :dataList="datListPickUpRate" :backgroundColorList="['rgba(23, 155, 174, 1)', 'rgba(237, 147, 107, 1)']" style="width:100%"></Doughnt>
+                <Doughnt :dataList="datListPickUpRate" :backgroundColorList="['rgba(23, 155, 174, 1)','rgba(214, 214, 214, 1)']" style="width:100%"></Doughnt>
         
             </div>
           </div>

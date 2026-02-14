@@ -49,15 +49,14 @@ const chartOptions = computed(() => ({
     plugins: {
       legend: { display: false },
       title: { align: "start", color: "black" },
-    datalabels: {
-      //position au-dessus
-      //espace entre barre et texte
-    color: "#7F7F7F",
-    font: {
-      weight:800,
-      size: 12,
-    },
-    formatter: (value) => value,
-  }}}))
+    datalabels: { 
+
+      display:false
+   
+  }
+
+
+
+}}))
 // Optional: chart options
 </script>

@@ -7,14 +7,14 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node init && vite",
     "serve:itt": "vite --mode itt",
     "serve:uat": "vite --mode uat",
     "serve:prod": "vite --mode production",
-    "build": "vite build",
-    "build:itt": "vite build --mode itt",
-    "build:uat": "vite build --mode uat",
-    "build:prod": "vite build --mode production",
+    "build": "node init && vite build",
+    "build:itt": "node init && vite build --mode itt",
+    "build:uat": "node init && vite build --mode uat",
+    "build:prod": "node init && vite build --mode production",
     "preview": "vite preview"
   },
   "dependencies": {
